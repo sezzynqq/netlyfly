@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sezzynq-tweaking/netlyfly/releases/latest"><img src="https://img.shields.io/github/v/release/sezzynq-tweaking/netlyfly?style=flat-square&color=6D5EF5&label=release" alt="Последний релиз" /></a>
-  <a href="https://github.com/sezzynq-tweaking/netlyfly/releases"><img src="https://img.shields.io/github/downloads/sezzynq-tweaking/netlyfly/total?style=flat-square&color=303036&label=downloads" alt="Скачивания" /></a>
+  <a href="https://github.com/sezzynqq/netlyfly/releases/latest"><img src="https://img.shields.io/github/v/release/sezzynqq/netlyfly?style=flat-square&color=6D5EF5&label=release" alt="Последний релиз" /></a>
+  <a href="https://github.com/sezzynqq/netlyfly/releases"><img src="https://img.shields.io/github/downloads/sezzynqq/netlyfly/total?style=flat-square&color=303036&label=downloads" alt="Скачивания" /></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-303036?style=flat-square" alt="Windows 10 и 11, x64" />
   <img src="https://img.shields.io/badge/language-RU%20%2F%20EN%20%2F%20UK-303036?style=flat-square" alt="Русский, английский и украинский" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-303036?style=flat-square" alt="Лицензия GPL-3.0" /></a>
@@ -39,7 +39,7 @@
 | **`Netlyfly-1.0-portable.7z`** | Портативная версия — распакуйте и запустите `Netlyfly.exe` |
 | **`SHA256SUMS.txt`** | Контрольные суммы SHA-256 |
 
-Файлы лежат в [последнем релизе](https://github.com/sezzynq-tweaking/netlyfly/releases/latest). Для Zapret и WARP приложение запросит права администратора.
+Файлы лежат в [последнем релизе](https://github.com/sezzynqq/netlyfly/releases/latest). Для Zapret и WARP приложение запросит права администратора.
 
 <a id="about"></a>
 
@@ -146,7 +146,7 @@ Production-профиль: **`%APPDATA%\netlyfly`**. Dev-профиль: **`%APP
 
 TgWsProxy и Zapret больше не поставляются внутри установщика. При первом включении Netlyfly скачивает свежие версии из официальных репозиториев, чтобы у вас всегда были актуальные бинарники и стратегии.
 
-Готовые файлы `Netlyfly-1.0-setup.exe`, `Netlyfly-1.0-portable.7z` и контрольные суммы `SHA256SUMS.txt` лежат в [разделе Releases](https://github.com/sezzynq-tweaking/netlyfly/releases/latest). Проверка хеша:
+Готовые файлы `Netlyfly-1.0-setup.exe`, `Netlyfly-1.0-portable.7z` и контрольные суммы `SHA256SUMS.txt` лежат в [разделе Releases](https://github.com/sezzynqq/netlyfly/releases/latest). Проверка хеша:
 
 ```powershell
 Get-FileHash .\Netlyfly-1.0-setup.exe -Algorithm SHA256
