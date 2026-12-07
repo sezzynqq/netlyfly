@@ -1,0 +1,1 @@
+amnezia-box v1.260910.0 (sing-box fork, AWG 3.1)

@@ -1,0 +1,4952 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@custom-variant dark (&:is(.dark *));
+
+/* Manrope is bundled so the UI keeps its typography offline and on every
+   Windows install. The variable file covers Latin, Cyrillic and Greek. */
+@font-face {
+  font-family: 'Manrope';
+  src: url('./fonts/Manrope-Variable.ttf') format('truetype-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------------------
+ * NEXUS design tokens
+ * A warm pearl-white and graphite identity. Depth comes from translucent
+ * glass, a 64 px backdrop blur, a specular inner rim and soft neutral light
+ * bodies behind the shell — never from colour gradients or neon outlines.
+ * ---------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.968 0.004 90);
+  --foreground: oklch(0.205 0.006 255);
+  --card: oklch(0.995 0.002 90);
+  --card-foreground: oklch(0.205 0.006 255);
+  --popover: oklch(0.998 0.001 90);
+  --popover-foreground: oklch(0.205 0.006 255);
+  --primary: oklch(0.245 0.007 255);
+  --primary-foreground: oklch(0.985 0.002 90);
+  --secondary: oklch(0.947 0.004 90);
+  --secondary-foreground: oklch(0.235 0.006 255);
+  --muted: oklch(0.947 0.004 90);
+  --muted-foreground: oklch(0.505 0.007 255);
+  --brand: oklch(0.3 0.007 255);
+  --brand-2: oklch(0.6 0.012 250);
+  --stroke-power-off: oklch(0.78 0.018 60);
+  --gradient-start-power-off: oklch(0.93 0.01 60);
+  --gradient-end-power-off: oklch(0.88 0.015 60);
+  --stroke-power-on: oklch(0.7 0.09 158);
+  --gradient-start-power-on: oklch(0.95 0.025 158);
+  --gradient-end-power-on: oklch(0.9 0.04 158);
+  --profile-active: oklch(0.94 0.025 155);
+  --stroke-profile-active: oklch(0.82 0.05 155);
+  --profile-inactive: oklch(0.975 0.002 90);
+  --stroke-profile-inactive: oklch(0.9 0.004 90);
+  --stroke: oklch(0.875 0.004 90);
+  --accent: oklch(0.935 0.004 90);
+  --accent-foreground: oklch(0.235 0.006 255);
+  --destructive: oklch(0.555 0.19 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.89 0.004 90);
+  --input: oklch(0.88 0.004 90);
+  --ring: oklch(0.3 0.007 255 / 30%);
+  --chart-1: oklch(0.42 0.01 255);
+  --chart-2: oklch(0.6 0.06 160);
+  --chart-3: oklch(0.52 0.008 255);
+  --chart-4: oklch(0.72 0.1 80);
+  --chart-5: oklch(0.62 0.14 30);
+  --success: oklch(0.52 0.1 158);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.66 0.13 75);
+  --warning-foreground: oklch(0.2 0 0);
+  --sidebar: oklch(0.988 0.002 90);
+  --sidebar-foreground: oklch(0.205 0.006 255);
+  --sidebar-primary: oklch(0.245 0.007 255);
+  --sidebar-primary-foreground: oklch(0.985 0.002 90);
+  --sidebar-accent: oklch(0.945 0.004 90);
+  --sidebar-accent-foreground: oklch(0.235 0.006 255);
+  --sidebar-border: oklch(0.89 0.004 90);
+  --sidebar-ring: oklch(0.3 0.007 255 / 30%);
+
+  /* Liquid-glass material: a translucent pearl fill over a heavily blurred
+     backdrop, one bright specular rim and a soft neutral shadow. */
+  --deck-line: rgb(26 26 28 / 0.09);
+  --deck-line-strong: rgb(26 26 28 / 0.16);
+  --glass-bg: rgb(255 255 255 / 0.58);
+  --glass-bg-deep: rgb(255 255 255 / 0.74);
+  --glass-border: rgb(26 26 28 / 0.075);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 30px 60px -44px rgb(40 36 30 / 0.35), 0 2px 8px -6px rgb(40 36 30 / 0.1);
+  --glass-shadow-hover:
+    0 36px 72px -46px rgb(40 36 30 / 0.42), 0 3px 10px -6px rgb(40 36 30 / 0.12);
+  --glass-blur: 64px;
+  --glass-sheen: rgb(255 255 255 / 0.5);
+  --glass-grain: 0.022;
+}
+
+.dark {
+  --background: oklch(0.16 0.004 255);
+  --foreground: oklch(0.94 0.003 90);
+  --card: oklch(0.205 0.005 255);
+  --card-foreground: oklch(0.94 0.003 90);
+  --popover: oklch(0.19 0.005 255);
+  --popover-foreground: oklch(0.94 0.003 90);
+  --primary: oklch(0.94 0.003 90);
+  --primary-foreground: oklch(0.17 0.005 255);
+  --secondary: oklch(0.25 0.005 255);
+  --secondary-foreground: oklch(0.94 0.003 90);
+  --muted: oklch(0.245 0.005 255);
+  --muted-foreground: oklch(0.68 0.006 250);
+  --brand: oklch(0.93 0.003 90);
+  --brand-2: oklch(0.65 0.008 250);
+  --stroke-power-off: oklch(0.53 0.02 60);
+  --gradient-start-power-off: oklch(0.33 0.012 60);
+  --gradient-end-power-off: oklch(0.27 0.01 60);
+  --stroke-power-on: oklch(0.63 0.09 158);
+  --gradient-start-power-on: oklch(0.34 0.04 158);
+  --gradient-end-power-on: oklch(0.26 0.025 158);
+  --profile-active: oklch(0.31 0.035 155);
+  --stroke-profile-active: oklch(0.48 0.06 155);
+  --profile-inactive: oklch(0.22 0.004 255);
+  --stroke-profile-inactive: rgb(255 255 255 / 0.12);
+  --stroke: rgb(255 255 255 / 0.12);
+  --accent: oklch(0.255 0.006 255);
+  --accent-foreground: oklch(0.95 0.003 90);
+  --destructive: oklch(0.665 0.16 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.28);
+  --success: oklch(0.63 0.1 158);
+  --success-foreground: oklch(0.16 0.004 255);
+  --warning: oklch(0.74 0.12 75);
+  --warning-foreground: oklch(0.18 0 0);
+  --chart-1: oklch(0.9 0.004 90);
+  --chart-2: oklch(0.66 0.08 160);
+  --chart-3: oklch(0.72 0.006 250);
+  --chart-4: oklch(0.74 0.11 80);
+  --chart-5: oklch(0.66 0.13 30);
+  --sidebar: oklch(0.19 0.005 255);
+  --sidebar-foreground: oklch(0.94 0.003 90);
+  --sidebar-primary: oklch(0.94 0.003 90);
+  --sidebar-primary-foreground: oklch(0.17 0.005 255);
+  --sidebar-accent: oklch(0.25 0.005 255);
+  --sidebar-accent-foreground: oklch(0.95 0.003 90);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: rgb(255 255 255 / 0.28);
+
+  /* Liquid-glass material */
+  --deck-line: rgb(255 255 255 / 0.1);
+  --deck-line-strong: rgb(255 255 255 / 0.17);
+  --glass-bg: rgb(30 30 32 / 0.55);
+  --glass-bg-deep: rgb(34 34 36 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 32px 64px -44px rgb(0 0 0 / 0.85), 0 2px 10px -8px rgb(0 0 0 / 0.6);
+  --glass-shadow-hover: 0 38px 76px -46px rgb(0 0 0 / 0.92), 0 3px 12px -8px rgb(0 0 0 / 0.68);
+  --glass-sheen: rgb(255 255 255 / 0.06);
+  --glass-grain: 0.035;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-stroke-power-off: var(--stroke-power-off);
+  --color-gradient-start-power-off: var(--gradient-start-power-off);
+  --color-gradient-end-power-off: var(--gradient-end-power-off);
+  --color-stroke-power-on: var(--stroke-power-on);
+  --color-gradient-start-power-on: var(--gradient-start-power-on);
+  --color-gradient-end-power-on: var(--gradient-end-power-on);
+  --color-profile-active: var(--profile-active);
+  --color-stroke-profile-active: var(--stroke-profile-active);
+  --color-profile-inactive: var(--profile-inactive);
+  --color-stroke-profile-inactive: var(--stroke-profile-inactive);
+  --color-stroke: var(--stroke);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family:
+      'Manrope',
+      'Segoe UI Variable Display',
+      'Segoe UI Variable Text',
+      'Segoe UI',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ---- NEXUS control-deck layer ------------------------------------------- */
+
+/* Cold, precise background: a blueprint lattice fading from the top edge,
+   one horizon line, film grain and a soft vignette. Depth comes from the
+   hairlines and panel translucency, not from giant blurred colour bodies. */
+.nexus-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+
+.dark .nexus-ambient {
+  background: var(--background);
+}
+
+/* Blueprint lattice. It is intentionally strongest near the masthead and
+   disappears before it can compete with content. */
+.nexus-grid {
+  position: absolute;
+  inset: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%23000' stroke-opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  mask-image: radial-gradient(115% 85% at 50% 0%, black 18%, transparent 76%);
+  -webkit-mask-image: radial-gradient(115% 85% at 50% 0%, black 18%, transparent 76%);
+  opacity: 0.46;
+}
+
+.dark .nexus-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%23fff' stroke-opacity='0.055'/%3E%3C/svg%3E");
+  opacity: 0.55;
+}
+
+/* A single lit edge at the top of the deck. */
+.nexus-horizon {
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: color-mix(in oklab, var(--brand) 55%, transparent);
+  box-shadow: 0 0 28px 0 color-mix(in oklab, var(--brand) 26%, transparent);
+  opacity: 0.8;
+}
+
+.nexus-vignette {
+  display: none;
+}
+
+.dark .nexus-vignette {
+  display: none;
+}
+
+/* Fine film grain keeps large flat fields from banding and gives the ink
+   panels a physical, non-digital texture. */
+.nexus-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--glass-grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.nexus-snow {
+  opacity: 0.9;
+}
+
+/* ---- Deck primitives ----------------------------------------------------- */
+.nexus-glass {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+}
+
+.dark .nexus-glass {
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow);
+}
+
+.nexus-card-hover {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.nexus-card-hover:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--brand) 32%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow-hover);
+}
+
+.nexus-card-hover:active {
+  transform: translateY(0);
+}
+
+.nexus-glass.is-on {
+  border-color: color-mix(in oklab, #10b981 32%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 32%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 7%, transparent),
+    0 26px 62px -42px color-mix(in oklab, #10b981 32%, transparent),
+    var(--glass-shadow);
+}
+
+.nexus-glass.is-error {
+  border-color: color-mix(in oklab, var(--destructive) 34%, var(--glass-border));
+}
+
+.dark .nexus-glass.is-on {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 14%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 10%, transparent),
+    0 28px 70px -44px color-mix(in oklab, #10b981 26%, transparent),
+    var(--glass-shadow);
+}
+
+.nexus-btn-primary {
+  border: 1px solid color-mix(in oklab, var(--primary) 76%, white);
+  background: var(--primary);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 8px 18px -14px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+.nexus-btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.nexus-btn-primary:active {
+  filter: brightness(0.98);
+}
+
+.nexus-btn-outline {
+  border: 1px solid var(--deck-line);
+  background: color-mix(in oklab, var(--card) 42%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+.nexus-btn-outline:hover {
+  border-color: color-mix(in oklab, var(--brand) 34%, var(--deck-line));
+  background: color-mix(in oklab, var(--brand) 7%, var(--card) 48%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 8px 18px -16px rgb(10 25 45 / 0.35);
+}
+
+.dark .nexus-btn-outline {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.dark .nexus-btn-outline:hover {
+  border-color: color-mix(in oklab, var(--brand) 40%, transparent);
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 8px 22px -16px rgb(0 0 0 / 0.8);
+}
+
+.nexus-input {
+  border: 1px solid color-mix(in oklab, white 28%, var(--input));
+  background: color-mix(in oklab, var(--card) 40%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+.nexus-input:hover {
+  border-color: color-mix(in oklab, white 38%, var(--input));
+}
+
+.dark .nexus-input {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.dark .nexus-input:hover {
+  border-color: rgb(255 255 255 / 0.17);
+}
+
+.nexus-input.nexus-input-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.nexus-choice {
+  border: 1px solid var(--deck-line);
+  background: color-mix(in oklab, var(--card) 30%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(8px) saturate(118%);
+  -webkit-backdrop-filter: blur(8px) saturate(118%);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.nexus-choice:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--brand) 30%, var(--deck-line));
+  background: color-mix(in oklab, var(--brand) 5%, var(--card) 38%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 10px 24px -22px rgb(10 25 45 / 0.4);
+}
+
+.nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--brand) 50%, transparent);
+  background: color-mix(in oklab, var(--brand) 13%, var(--card) 40%);
+  box-shadow:
+    inset 3px 0 0 color-mix(in oklab, var(--brand) 80%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.dark .nexus-choice {
+  border-color: rgb(255 255 255 / 0.075);
+  background: rgb(255 255 255 / 0.025);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.dark .nexus-choice:hover {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.dark .nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--brand) 48%, transparent);
+  background: color-mix(in oklab, var(--brand) 16%, var(--card) 46%);
+  box-shadow:
+    inset 3px 0 0 color-mix(in oklab, var(--brand) 90%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+/* Sonner toasts use the same frosted material as the cards. */
+[data-sonner-toast] {
+  background: color-mix(in oklab, var(--popover) 78%, transparent) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+}
+
+/* Page header that content scrolls beneath. Flat ink, one hairline. */
+.nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+  backdrop-filter: blur(48px) saturate(170%);
+  -webkit-backdrop-filter: blur(48px) saturate(170%);
+  box-shadow: inset 0 -1px 0 var(--deck-line);
+}
+
+.dark .nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 74%, transparent);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.055);
+}
+
+/* ---- Sidebar rail -------------------------------------------------------- */
+.nexus-sidebar {
+  background: color-mix(in oklab, var(--sidebar) 88%, transparent);
+  border-right: 1px solid var(--deck-line);
+  box-shadow: none;
+  backdrop-filter: blur(56px) saturate(180%);
+  -webkit-backdrop-filter: blur(56px) saturate(180%);
+}
+
+.dark .nexus-sidebar {
+  background: color-mix(in oklab, var(--sidebar) 82%, transparent);
+  border-right-color: rgb(255 255 255 / 0.075);
+}
+
+.nexus-nav-item {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.nexus-nav-item:not(.nexus-nav-active):hover {
+  transform: translateX(1px);
+}
+
+.nexus-nav-active {
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 22%, transparent);
+}
+
+.dark .nexus-nav-active {
+  background: color-mix(in oklab, var(--brand) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+/* Collapsed rail: the icon tile itself is the highlight, so the full-size
+   pill and its edge marker are redundant and read as offset rings. */
+.nexus-nav-collapsed.nexus-nav-active,
+.dark .nexus-nav-collapsed.nexus-nav-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nexus-nav-collapsed.nexus-nav-active::before {
+  display: none;
+}
+
+.nexus-nav-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  height: 14px;
+  width: 2px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--brand);
+  box-shadow: 0 0 10px 1px color-mix(in oklab, var(--brand) 34%, transparent);
+}
+
+/* ---- Control-deck components -------------------------------------------- */
+.nexus-label {
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.nexus-mono {
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.nexus-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1.35fr) auto;
+  align-items: stretch;
+  gap: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--deck-line);
+  border-radius: 0.625rem;
+  background: color-mix(in oklab, var(--card) 48%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  transition:
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.dark .nexus-strip {
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.nexus-strip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--brand) 72%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.nexus-strip.is-on {
+  border-color: color-mix(in oklab, #10b981 26%, var(--deck-line));
+  background: color-mix(in oklab, #10b981 5%, var(--card) 48%);
+}
+
+.dark .nexus-strip.is-on {
+  background: color-mix(in oklab, #10b981 7%, rgb(255 255 255 / 0.03));
+}
+
+.nexus-strip.is-on::before {
+  opacity: 1;
+  background: #34d399;
+  box-shadow: 0 0 12px 1px rgb(52 211 153 / 35%);
+}
+
+.nexus-strip.is-error {
+  border-color: color-mix(in oklab, var(--destructive) 32%, var(--deck-line));
+}
+
+.nexus-strip-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--deck-line);
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+}
+
+.nexus-strip.is-on .nexus-strip-index {
+  color: color-mix(in oklab, #34d399 80%, var(--foreground));
+}
+
+.nexus-channel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 9.6rem;
+  border: 1px solid var(--deck-line-strong);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--card) 46%, transparent);
+  padding: 0.55rem 0.9rem;
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 120ms ease;
+}
+
+.nexus-channel-toggle:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--brand) 46%, var(--deck-line));
+  background: color-mix(in oklab, var(--brand) 9%, var(--card) 46%);
+}
+
+.nexus-channel-toggle:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.nexus-channel-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.nexus-channel-toggle.is-on {
+  border-color: color-mix(in oklab, #10b981 40%, transparent);
+  background: color-mix(in oklab, #10b981 10%, transparent);
+  color: color-mix(in oklab, #34d399 72%, var(--foreground));
+}
+
+.nexus-channel-toggle.is-on:hover:not(:disabled) {
+  border-color: color-mix(in oklab, #10b981 60%, transparent);
+  background: color-mix(in oklab, #10b981 16%, transparent);
+}
+
+.nexus-metric {
+  border: 1px solid var(--deck-line);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--card) 30%, transparent);
+  padding: 0.7rem 0.8rem;
+}
+
+.dark .nexus-metric {
+  background: rgb(255 255 255 / 0.018);
+}
+
+.nexus-metric-value {
+  margin-top: 0.35rem;
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.nexus-segmented {
+  display: inline-flex;
+  gap: 2px;
+  border: 1px solid var(--deck-line);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--card) 28%, transparent);
+  padding: 2px;
+}
+
+.nexus-segmented > button {
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.6rem;
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease;
+}
+
+.nexus-segmented > button:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.nexus-segmented > button.is-active {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.nexus-segmented > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---- Power dial ---------------------------------------------------------- */
+.nexus-power {
+  isolation: isolate;
+}
+
+.nexus-power-halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  filter: blur(10px);
+  opacity: 0.45;
+  transition:
+    opacity 500ms ease,
+    background 500ms ease;
+}
+
+.nexus-power-halo.is-on {
+  background: color-mix(in oklab, #10b981 22%, transparent);
+  opacity: 1;
+  animation: nexus-breathe 4.2s ease-in-out infinite;
+}
+
+.nexus-power-orbit {
+  display: none;
+}
+
+.nexus-power-disc {
+  position: relative;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.42);
+  background: color-mix(in oklab, var(--card) 76%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.65),
+    inset 0 -10px 24px rgb(23 42 74 / 0.08),
+    0 22px 40px -26px rgb(23 42 74 / 0.5);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease,
+    background 350ms ease;
+}
+
+.dark .nexus-power-disc {
+  border-color: rgb(255 255 255 / 0.14);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.14),
+    inset 0 -10px 24px rgb(0 0 0 / 0.22),
+    0 22px 44px -24px rgb(0 0 0 / 0.7);
+}
+
+.nexus-power-disc:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.nexus-power-disc:active {
+  transform: scale(0.965);
+}
+
+.nexus-power-disc.is-on {
+  border-color: color-mix(in oklab, #34d399 42%, transparent);
+  background: color-mix(in oklab, #34d399 14%, var(--card) 76%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.6),
+    inset 0 -10px 24px color-mix(in oklab, #059669 16%, transparent),
+    0 18px 46px -22px color-mix(in oklab, #10b981 55%, transparent);
+}
+
+.dark .nexus-power-disc.is-on {
+  background: color-mix(in oklab, #10b981 18%, var(--card) 80%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.2),
+    inset 0 -10px 24px color-mix(in oklab, #059669 22%, transparent),
+    0 18px 50px -22px color-mix(in oklab, #10b981 45%, transparent);
+}
+
+/* ---- Motion -------------------------------------------------------------- */
+@keyframes nexus-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.997);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nexus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nexus-drift-a {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7%, 5%, 0) scale(1.09);
+  }
+  100% {
+    transform: translate3d(-1%, 7%, 0) scale(1.03);
+  }
+}
+
+@keyframes nexus-drift-b {
+  0% {
+    transform: translate3d(2%, -3%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-6%, 6%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(-2%, -2%, 0) scale(1.07);
+  }
+}
+
+@keyframes nexus-drift-c {
+  0% {
+    transform: translate3d(-2%, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, -1%, 0) scale(0.97);
+  }
+}
+
+@keyframes nexus-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes nexus-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page-enter {
+  animation: nexus-page-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nexus-stagger > * {
+  animation: nexus-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nexus-stagger > *:nth-child(1) {
+  animation-delay: 0.03s;
+}
+.nexus-stagger > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.nexus-stagger > *:nth-child(3) {
+  animation-delay: 0.13s;
+}
+.nexus-stagger > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.nexus-stagger > *:nth-child(5) {
+  animation-delay: 0.23s;
+}
+.nexus-stagger > *:nth-child(6) {
+  animation-delay: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-orb,
+  .nexus-power-halo.is-on,
+  .nexus-power-orbit {
+    animation: none !important;
+  }
+
+  .page-enter,
+  .nexus-stagger > * {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .nexus-card-hover:hover,
+  .nexus-nav-item:not(.nexus-nav-active):hover,
+  .nexus-power-disc:hover {
+    transform: none;
+  }
+}
+
+.driver-popover {
+  background-color: var(--card) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 0.875rem !important;
+  color: var(--foreground) !important;
+  box-shadow: 0 14px 38px rgb(0 0 0 / 20%) !important;
+  min-width: 270px !important;
+  max-width: 340px !important;
+}
+
+.driver-popover-title {
+  color: var(--foreground) !important;
+  line-height: 1.35 !important;
+  font-size: 1rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em;
+  padding-right: 26px;
+}
+
+.driver-popover-title[style*='block'] + .driver-popover-description {
+  margin-top: 8px !important;
+}
+
+.driver-popover-description {
+  color: var(--muted-foreground) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+.driver-popover a {
+  color: var(--primary) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--primary) !important;
+  text-underline-offset: 2px;
+}
+
+.driver-popover-close-btn {
+  display: none !important;
+}
+
+.driver-popover-progress-text {
+  color: var(--muted-foreground) !important;
+  font-size: 12px !important;
+}
+
+.driver-popover-footer {
+  margin-top: 14px !important;
+  gap: 12px !important;
+}
+
+.driver-popover-navigation-btns {
+  gap: 3px;
+}
+
+.driver-popover-navigation-btns button {
+  color: var(--foreground) !important;
+  text-shadow: none !important;
+  border: 1px solid var(--stroke) !important;
+  padding: 0 12px !important;
+  height: 32px !important;
+  border-radius: 0.625rem !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background-color: var(--card) !important;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease !important;
+}
+
+.driver-popover-navigation-btns button:hover,
+.driver-popover-navigation-btns button:focus-visible {
+  background-color: var(--accent) !important;
+  border-color: var(--primary) !important;
+  box-shadow: none !important;
+}
+
+.driver-popover-prev-btn {
+  color: var(--foreground) !important;
+}
+
+.driver-popover-next-btn {
+  margin-left: 0 !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+  background: var(--primary) !important;
+}
+
+.driver-popover-next-btn:hover,
+.driver-popover-next-btn:focus-visible {
+  filter: brightness(0.94);
+  box-shadow: none !important;
+}
+
+.driver-popover-footer .driver-popover-btn-disabled {
+  opacity: 0.45 !important;
+}
+
+.driver-popover-skip-btn {
+  display: inline-block !important;
+  position: static !important;
+  color: var(--muted-foreground) !important;
+  background: transparent !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 6px !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+  margin-left: auto !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.driver-popover-skip-btn:hover,
+.driver-popover-skip-btn:focus-visible {
+  background-color: var(--accent) !important;
+  color: var(--foreground) !important;
+}
+
+.driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-top {
+  border-top-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-left {
+  border-left-color: var(--card) !important;
+}
+
+.driver-popover-arrow-side-right {
+  border-right-color: var(--card) !important;
+}
+
+.app-nodrag {
+  -webkit-app-region: none;
+}
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.wc-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.wc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: default;
+  padding: 0;
+  outline: none;
+  background: transparent;
+}
+
+.wc-mac {
+  gap: 7px;
+  padding-right: 8px;
+}
+
+.wc-mac .wc-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: transparent;
+  transition: all 0.12s ease;
+}
+
+.wc-mac .wc-btn svg {
+  width: 6px;
+  height: 6px;
+}
+
+.wc-mac .wc-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac .wc-minimize {
+  background: #febc2e;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac .wc-maximize {
+  background: #28c840;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.wc-mac.wc-blurred .wc-btn {
+  background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  box-shadow: none;
+}
+
+.wc-mac:hover .wc-close {
+  color: #4d0000;
+}
+
+.wc-mac:hover .wc-minimize {
+  color: #614a00;
+}
+
+.wc-mac:hover .wc-maximize {
+  color: #00590c;
+}
+
+.wc-mac .wc-btn:active {
+  filter: brightness(0.78);
+}
+
+.wc-win {
+  gap: 1px;
+  padding-left: 4px;
+}
+
+.wc-win .wc-btn {
+  width: 34px;
+  height: 26px;
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--muted-foreground);
+  transition: all 0.12s ease;
+}
+
+.wc-win .wc-btn svg {
+  width: 10px;
+  height: 10px;
+}
+
+.wc-win .wc-btn:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.wc-win .wc-close:hover {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.wc-win .wc-btn:active {
+  opacity: 0.6;
+}
+
+/*
+ * Stuck-hover workaround for the X / minimize buttons. When Electron hides or
+ * minimizes the window in response to the click, Windows never delivers the
+ * matching mouseleave event to the renderer process, so the button's
+ * :hover state stays "on" until the next mouse movement. We tag the button
+ * with .wc-suppress-hover at click time and the rules below override the
+ * hover styles back to their idle values; the React layer clears the tag on
+ * pointerleave / pointermove / window focus.
+ */
+.wc-win .wc-btn.wc-suppress-hover,
+.wc-win .wc-btn.wc-suppress-hover:hover,
+.wc-win .wc-btn.wc-suppress-hover:active {
+  background: transparent !important;
+  color: inherit !important;
+  opacity: 1 !important;
+}
+.wc-mac .wc-btn.wc-suppress-hover,
+.wc-mac .wc-btn.wc-suppress-hover:hover,
+.wc-mac .wc-btn.wc-suppress-hover:active {
+  filter: none !important;
+}
+.wc-mac:hover .wc-close.wc-suppress-hover,
+.wc-mac:hover .wc-minimize.wc-suppress-hover {
+  color: transparent !important;
+}
+
+* {
+  user-select: none;
+}
+
+.select-text,
+.select-text * {
+  user-select: text;
+}
+
+*:focus {
+  outline: none;
+  outline-width: 0;
+  outline-color: transparent;
+}
+
+.flag-emoji {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+}
+
+/* Sticky-hover fix companion (see App.tsx clearStuckState). While the
+   `hover-reset` class is on <body> for two frames after a window
+   focus/blur transition, every descendant becomes pointer-event-inert,
+   which forces Chromium to drop any :hover that was latched onto an
+   element when the window was minimised to the tray. */
+body.hover-reset,
+body.hover-reset * {
+  pointer-events: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* Light mode */
+@media (prefers-color-scheme: light) {
+  *::-webkit-scrollbar-thumb {
+    background: #c0c1c58f;
+    border-radius: 5px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #c0c1c550;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  *::-webkit-scrollbar-thumb {
+    background: #c0c1c550;
+    border-radius: 5px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #c0c1c58f;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * NEXUS 1.0 — liquid glass
+ *
+ * Depth comes from a small number of large, soft light bodies behind the
+ * interface and from genuinely translucent surfaces with a specular top edge.
+ * Everything else stays quiet: no neon outlines, no rainbow gradients and no
+ * decorative noise on top of content.
+ * ---------------------------------------------------------------------- */
+
+.nexus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+
+.dark .nexus-backdrop {
+  background: var(--background);
+}
+
+/* Three very soft light bodies. They are deliberately slow and low-contrast:
+   the movement should be felt, not watched. */
+.nexus-aurora {
+  display: none;
+}
+
+.dark .nexus-aurora {
+  display: none;
+}
+
+.nexus-aurora-a {
+  display: none;
+}
+
+.nexus-aurora-b {
+  display: none;
+}
+
+.nexus-aurora-c {
+  display: none;
+}
+
+.dark .nexus-aurora-c {
+  display: none;
+}
+
+/* A very faint construction grid. It is a line pattern, not a colour wash. */
+.nexus-backdrop-grid {
+  position: absolute;
+  inset: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%23000' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  opacity: 0.38;
+}
+
+.dark .nexus-backdrop-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%23fff' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* Film grain kills banding in the large gradients and adds a physical feel. */
+.nexus-backdrop-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.dark .nexus-backdrop-grain {
+  opacity: 0.05;
+}
+
+.nexus-backdrop-vignette {
+  display: none;
+}
+
+.dark .nexus-backdrop-vignette {
+  display: none;
+}
+
+/* ---- Glass material ------------------------------------------------------ */
+
+.nexus-glass {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+}
+
+.dark .nexus-glass {
+  border-color: rgb(255 255 255 / 0.085);
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 30px 64px -44px rgb(0 0 0 / 0.9),
+    0 2px 10px -8px rgb(0 0 0 / 0.55);
+}
+
+.nexus-glass.is-on {
+  border-color: color-mix(in oklab, #10b981 30%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 30%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 7%, transparent),
+    0 26px 62px -42px color-mix(in oklab, #10b981 30%, transparent),
+    var(--glass-shadow);
+}
+
+.dark .nexus-glass.is-on {
+  border-color: color-mix(in oklab, #10b981 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 12%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 9%, transparent),
+    0 28px 70px -44px color-mix(in oklab, #10b981 24%, transparent),
+    0 30px 64px -44px rgb(0 0 0 / 0.9);
+}
+
+.nexus-glass.is-error {
+  border-color: color-mix(in oklab, var(--destructive) 36%, var(--glass-border));
+}
+
+.nexus-card-hover {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.nexus-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--brand) 30%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow-hover);
+}
+
+.nexus-card-hover:active {
+  transform: translateY(0) scale(0.997);
+}
+
+/* Frosted page bar: content visibly scrolls beneath it. */
+.nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+  backdrop-filter: blur(48px) saturate(170%);
+  -webkit-backdrop-filter: blur(48px) saturate(170%);
+  box-shadow: inset 0 -1px 0 var(--deck-line);
+}
+
+.dark .nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 74%, transparent);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* ---- Sidebar rail -------------------------------------------------------- */
+
+.nexus-sidebar {
+  background: color-mix(in oklab, var(--sidebar) 88%, transparent);
+  border-right: 1px solid var(--deck-line);
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 0.03),
+    10px 0 34px -30px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(56px) saturate(180%);
+  -webkit-backdrop-filter: blur(56px) saturate(180%);
+}
+
+.dark .nexus-sidebar {
+  background: color-mix(in oklab, var(--sidebar) 82%, transparent);
+  border-right-color: rgb(255 255 255 / 0.075);
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 0.025),
+    12px 0 38px -30px rgb(0 0 0 / 0.9);
+}
+
+.nexus-nav-item {
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease,
+    background-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.nexus-nav-item:not(.nexus-nav-active):hover {
+  transform: translateX(1px);
+}
+
+.nexus-nav-item:active {
+  transform: translateX(1px) scale(0.985);
+}
+
+.nexus-nav-active {
+  background: color-mix(in oklab, var(--brand) 11%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--brand) 24%, transparent),
+    0 8px 20px -18px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+
+.dark .nexus-nav-active {
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--brand) 30%, transparent),
+    0 8px 22px -18px rgb(0 0 0 / 0.8);
+}
+
+/* ---- Motion -------------------------------------------------------------- */
+
+.page-enter {
+  animation: nexus-page-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nexus-stagger > * {
+  animation: nexus-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nexus-welcome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-welcome-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nexus-welcome-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+/* ---- Buttons ------------------------------------------------------------- */
+
+[data-slot='button'] {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    filter 160ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slot='button']:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+[data-slot='button'][data-variant='default'] {
+  border: 1px solid color-mix(in oklab, var(--primary) 76%, white);
+  background-color: var(--primary);
+  background-image: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    0 10px 24px -18px color-mix(in oklab, var(--primary) 65%, transparent);
+}
+
+.dark [data-slot='button'][data-variant='default'] {
+  border-color: color-mix(in oklab, var(--primary) 52%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 10px 26px -18px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+[data-slot='button'][data-variant='default']:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+
+[data-slot='button'][data-variant='default']:not(:disabled):active {
+  filter: brightness(0.97);
+}
+
+[data-slot='button'][data-variant='outline'] {
+  border-color: var(--glass-border);
+  background: color-mix(in oklab, var(--card) 38%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+.dark [data-slot='button'][data-variant='outline'] {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+[data-slot='button'][data-variant='outline']:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--brand) 34%, var(--glass-border));
+  background: color-mix(in oklab, var(--brand) 7%, var(--card) 44%);
+}
+
+.dark [data-slot='button'][data-variant='outline']:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--brand) 40%, transparent);
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+}
+
+.nexus-btn-outline {
+  border: 1px solid var(--glass-border);
+  background: color-mix(in oklab, var(--card) 42%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+.nexus-btn-outline:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--brand) 34%, var(--glass-border));
+  background: color-mix(in oklab, var(--brand) 7%, var(--card) 48%);
+}
+
+.nexus-power-button {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 10px 24px -18px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+.nexus-power-button:not(:disabled):hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.nexus-power-button:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.nexus-choice {
+  border: 1px solid var(--glass-border);
+  background: color-mix(in oklab, var(--card) 34%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(8px) saturate(125%);
+  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.nexus-choice:hover {
+  border-color: color-mix(in oklab, var(--brand) 30%, var(--glass-border));
+  background: color-mix(in oklab, var(--brand) 5%, var(--card) 38%);
+}
+
+.nexus-choice:active {
+  transform: translateY(1px) scale(0.992);
+}
+
+.nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--brand) 46%, transparent);
+  background: color-mix(in oklab, var(--brand) 13%, var(--card) 40%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 8px 22px -20px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+
+.dark .nexus-choice {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.dark .nexus-choice:hover {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.dark .nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--brand) 48%, transparent);
+  background: color-mix(in oklab, var(--brand) 16%, var(--card) 46%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 10px 24px -20px rgb(0 0 0 / 0.8);
+}
+
+/* ---- Pills and small marks ----------------------------------------------- */
+
+.nexus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 38%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nexus-pill.is-primary {
+  border-color: color-mix(in oklab, var(--primary) 28%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.dark .nexus-pill {
+  border-color: rgb(255 255 255 / 0.09);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* ---- Home service cards --------------------------------------------------- */
+
+.service-card {
+  isolation: isolate;
+}
+
+/* A single quiet accent line along the top edge replaces the old glow. It
+   only appears while the service is actually running, so the home screen
+   stays calm when everything is off. */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--primary) 40%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.service-card.is-on::after {
+  opacity: 1;
+}
+
+.service-card.is-error::after {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--destructive) 55%, transparent),
+    transparent
+  );
+}
+
+.service-card-glow {
+  display: none;
+}
+
+.dark .service-card-glow {
+  display: none;
+}
+
+.service-card-glow-telegram {
+  display: none;
+}
+
+.service-card-glow-zapret {
+  display: none;
+}
+
+.service-card.is-on .service-card-glow {
+  display: none;
+}
+
+.service-card.is-on .service-card-glow-telegram {
+  display: none;
+}
+
+.service-card.is-on .service-card-glow-zapret {
+  display: none;
+}
+
+/* ---- About hero ----------------------------------------------------------- */
+
+.about-hero-glow {
+  display: none;
+}
+
+.dark .about-hero-glow {
+  display: none;
+}
+
+/* ---- Welcome overlay ------------------------------------------------------ */
+
+.nexus-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: nexus-welcome-in 0.28s ease both;
+}
+
+.nexus-welcome.is-closing {
+  animation: nexus-welcome-out 0.24s ease both;
+}
+
+.nexus-welcome.is-closing .nexus-welcome-card {
+  animation: nexus-welcome-out 0.24s ease both;
+}
+
+.nexus-welcome-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 10 18 / 0.62);
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+}
+
+.dark .nexus-welcome-scrim {
+  background: rgb(2 6 12 / 0.82);
+}
+
+.nexus-welcome-card {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 96%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 44px 100px -46px rgb(5 16 32 / 0.7),
+    0 3px 14px -8px rgb(5 16 32 / 0.35);
+  backdrop-filter: blur(64px) saturate(180%);
+  -webkit-backdrop-filter: blur(64px) saturate(180%);
+  animation: nexus-welcome-card-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .nexus-welcome-card {
+  background: color-mix(in oklab, var(--card) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 48px 110px -46px rgb(0 0 0 / 0.92),
+    0 3px 16px -10px rgb(0 0 0 / 0.7);
+}
+
+.nexus-welcome-glow {
+  display: none;
+}
+
+/* ---- Base helpers -------------------------------------------------------- */
+
+.nexus-label {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted-foreground);
+}
+
+.nexus-mono {
+  font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.nexus-snow {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-aurora,
+  .nexus-aurora-a,
+  .nexus-aurora-b,
+  .nexus-aurora-c,
+  .nexus-power-halo.is-on,
+  .nexus-power-orbit {
+    animation: none !important;
+  }
+
+  .page-enter,
+  .nexus-stagger > *,
+  .nexus-welcome,
+  .nexus-welcome-card,
+  .nexus-welcome.is-closing,
+  .nexus-welcome.is-closing .nexus-welcome-card {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .nexus-card-hover:hover,
+  .nexus-nav-item:not(.nexus-nav-active):hover,
+  .nexus-power-button:not(:disabled):hover,
+  [data-slot='button']:not(:disabled):active,
+  .nexus-choice:active {
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * NEXUS 2026 — pearl & graphite liquid glass
+ *
+ * The final layer. Earlier declarations above are kept for legacy screens;
+ * these rules define the current identity and intentionally win by order.
+ * ---------------------------------------------------------------------- */
+
+/* ---- Ambient field ------------------------------------------------------- */
+
+.nexus-backdrop {
+  background:
+    radial-gradient(120% 82% at 50% -18%, rgb(255 255 255 / 0.92), transparent 62%),
+    var(--background);
+}
+
+.dark .nexus-backdrop {
+  background:
+    radial-gradient(120% 82% at 50% -18%, rgb(255 255 255 / 0.055), transparent 60%),
+    var(--background);
+}
+
+.nexus-aurora,
+.dark .nexus-aurora {
+  display: block;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(92px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.nexus-aurora-a {
+  width: 54vw;
+  height: 54vw;
+  left: -14vw;
+  top: -20vw;
+  background: radial-gradient(circle, rgb(255 252 245 / 0.92), transparent 68%);
+  opacity: 0.8;
+  animation: nexus-drift-a 30s ease-in-out infinite alternate;
+}
+
+.nexus-aurora-b {
+  width: 46vw;
+  height: 46vw;
+  right: -12vw;
+  top: 6vh;
+  background: radial-gradient(circle, rgb(226 228 231 / 0.78), transparent 70%);
+  opacity: 0.7;
+  animation: nexus-drift-b 36s ease-in-out infinite alternate;
+}
+
+.nexus-aurora-c {
+  width: 42vw;
+  height: 42vw;
+  left: 26vw;
+  bottom: -22vw;
+  background: radial-gradient(circle, rgb(216 224 216 / 0.6), transparent 70%);
+  opacity: 0.6;
+  animation: nexus-drift-c 42s ease-in-out infinite alternate;
+}
+
+.dark .nexus-aurora-a {
+  background: radial-gradient(circle, rgb(255 255 255 / 0.07), transparent 68%);
+  opacity: 0.75;
+}
+
+.dark .nexus-aurora-b {
+  background: radial-gradient(circle, rgb(190 196 204 / 0.07), transparent 70%);
+  opacity: 0.7;
+}
+
+.dark .nexus-aurora-c {
+  background: radial-gradient(circle, rgb(160 172 160 / 0.055), transparent 70%);
+  opacity: 0.65;
+}
+
+.nexus-backdrop-grid,
+.dark .nexus-backdrop-grid {
+  display: none;
+}
+
+.nexus-backdrop-grain {
+  opacity: 0.02;
+}
+
+.dark .nexus-backdrop-grain {
+  opacity: 0.032;
+}
+
+.nexus-backdrop-vignette {
+  display: block;
+  background: radial-gradient(125% 95% at 50% 8%, transparent 58%, rgb(40 36 30 / 0.055) 100%);
+}
+
+.dark .nexus-backdrop-vignette {
+  display: block;
+  background: radial-gradient(125% 95% at 50% 8%, transparent 55%, rgb(0 0 0 / 0.28) 100%);
+}
+
+/* ---- Glass surfaces ------------------------------------------------------ */
+
+.nexus-glass {
+  border: 1px solid var(--glass-border);
+  border-radius: 1.625rem;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--glass-sheen) 34%, transparent),
+      transparent 44%
+    ),
+    var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+.dark .nexus-glass {
+  border-color: var(--glass-border);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--glass-sheen) 60%, transparent),
+      transparent 42%
+    ),
+    var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow);
+}
+
+.nexus-card-hover:hover {
+  border-color: color-mix(in oklab, var(--foreground) 14%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow-hover);
+}
+
+.nexus-glass.is-on {
+  border-color: color-mix(in oklab, #10b981 26%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 34%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 6%, transparent),
+    0 28px 64px -46px color-mix(in oklab, #10b981 28%, transparent),
+    var(--glass-shadow);
+}
+
+.dark .nexus-glass.is-on {
+  border-color: color-mix(in oklab, #10b981 30%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #d1fae5 12%, transparent),
+    0 0 0 1px color-mix(in oklab, #10b981 8%, transparent),
+    0 30px 70px -46px color-mix(in oklab, #10b981 22%, transparent),
+    var(--glass-shadow);
+}
+
+.nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 68%, transparent);
+  box-shadow: inset 0 -1px 0 var(--deck-line);
+  backdrop-filter: blur(64px) saturate(140%);
+  -webkit-backdrop-filter: blur(64px) saturate(140%);
+}
+
+.dark .nexus-glass-bar {
+  background: color-mix(in oklab, var(--background) 64%, transparent);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* ---- Floating sidebar rail ----------------------------------------------- */
+
+.nexus-sidebar {
+  border: 1px solid var(--glass-border);
+  border-radius: 1.375rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.34), transparent 26%),
+    color-mix(in oklab, var(--sidebar) 64%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 30px 64px -44px rgb(40 36 30 / 0.38);
+  backdrop-filter: blur(64px) saturate(140%);
+  -webkit-backdrop-filter: blur(64px) saturate(140%);
+}
+
+.dark .nexus-sidebar {
+  border-color: var(--glass-border);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 26%),
+    color-mix(in oklab, var(--sidebar) 62%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 32px 68px -44px rgb(0 0 0 / 0.8);
+}
+
+.nexus-nav-active,
+.dark .nexus-nav-active {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.dark .nexus-nav-active {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.nexus-nav-active::before {
+  display: none;
+}
+
+.nexus-brand-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 12px 24px -16px rgb(0 0 0 / 0.6);
+}
+
+/* ---- Controls ------------------------------------------------------------ */
+
+[data-slot='button'][data-variant='default'] {
+  border: 1px solid color-mix(in oklab, var(--primary) 84%, transparent);
+  background-color: var(--primary);
+  background-image: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 12px 26px -20px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.dark [data-slot='button'][data-variant='default'] {
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 12px 28px -20px rgb(0 0 0 / 0.8);
+}
+
+[data-slot='button'][data-variant='default']:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.dark [data-slot='button'][data-variant='default']:not(:disabled):hover {
+  filter: brightness(1.03);
+}
+
+[data-slot='button'][data-variant='outline'] {
+  border-color: var(--glass-border);
+  background: rgb(255 255 255 / 0.38);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.dark [data-slot='button'][data-variant='outline'] {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+[data-slot='button'][data-variant='outline']:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--foreground) 16%, var(--glass-border));
+  background: rgb(255 255 255 / 0.56);
+}
+
+.dark [data-slot='button'][data-variant='outline']:not(:disabled):hover {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.nexus-btn-outline {
+  border: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.nexus-btn-outline:not(:disabled):hover {
+  border-color: color-mix(in oklab, var(--foreground) 16%, var(--glass-border));
+  background: rgb(255 255 255 / 0.58);
+}
+
+.nexus-power-button {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 12px 26px -20px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.nexus-choice {
+  border: 1px solid var(--glass-border);
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.36);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.nexus-choice:hover {
+  border-color: color-mix(in oklab, var(--foreground) 14%, var(--glass-border));
+  background: rgb(255 255 255 / 0.56);
+}
+
+.nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--foreground) 18%, var(--glass-border));
+  background: color-mix(in oklab, var(--foreground) 5%, rgb(255 255 255 / 0.62));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 10px 24px -22px rgb(40 36 30 / 0.4);
+}
+
+.dark .nexus-choice {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+.dark .nexus-choice:hover {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.075);
+}
+
+.dark .nexus-choice.is-active {
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.085);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 10px 24px -22px rgb(0 0 0 / 0.7);
+}
+
+.nexus-pill {
+  border: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: var(--muted-foreground);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.nexus-pill.is-primary {
+  border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  color: var(--foreground);
+}
+
+.dark .nexus-pill {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+.dark .nexus-pill.is-primary {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--foreground);
+}
+
+/* ---- Small editorial primitives ------------------------------------------ */
+
+.nexus-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.nexus-stat {
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.42);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  padding: 0.85rem 1rem;
+}
+
+.dark .nexus-stat {
+  border-color: rgb(255 255 255 / 0.09);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.nexus-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.34);
+  padding: 0.28rem 0.55rem;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+}
+
+.dark .nexus-chip {
+  border-color: rgb(255 255 255 / 0.09);
+  background: rgb(255 255 255 / 0.04);
+}
+
+/* ---- Welcome overlay ------------------------------------------------------ */
+
+.nexus-welcome-scrim {
+  background: rgb(244 242 237 / 0.56);
+  backdrop-filter: blur(46px) saturate(120%);
+  -webkit-backdrop-filter: blur(46px) saturate(120%);
+}
+
+.dark .nexus-welcome-scrim {
+  background: rgb(6 6 7 / 0.72);
+}
+
+.nexus-welcome-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 1.875rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.52), transparent 32%),
+    color-mix(in oklab, var(--card) 88%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.92),
+    0 50px 110px -50px rgb(40 36 30 / 0.58),
+    0 4px 18px -10px rgb(40 36 30 / 0.22);
+  backdrop-filter: blur(64px) saturate(140%);
+  -webkit-backdrop-filter: blur(64px) saturate(140%);
+}
+
+.dark .nexus-welcome-card {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 30%),
+    color-mix(in oklab, var(--card) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 52px 116px -50px rgb(0 0 0 / 0.92),
+    0 4px 20px -12px rgb(0 0 0 / 0.7);
+}
+
+/* ---- Scrollbars ---------------------------------------------------------- */
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(26 26 28 / 0.18);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(26 26 28 / 0.3);
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-aurora,
+  .dark .nexus-aurora {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Colour palettes
+ *
+ * The default pearl/graphite identity is the base token set above. Every
+ * palette only re-tints the ambient field, the glass and the primary accent;
+ * the material, radii, blur and typography stay identical. Palettes are
+ * intentionally low-chroma — no blue neon, no saturated gradients.
+ * ---------------------------------------------------------------------- */
+
+/* Ambient layers read these variables so a palette can tint the whole window
+   without replacing the glass material. */
+.nexus-backdrop {
+  background:
+    radial-gradient(
+      120% 82% at 50% -18%,
+      var(--ambient-top, rgb(255 255 255 / 0.92)),
+      transparent 62%
+    ),
+    var(--background);
+}
+
+.dark .nexus-backdrop {
+  background:
+    radial-gradient(
+      120% 82% at 50% -18%,
+      var(--ambient-top-dark, rgb(255 255 255 / 0.055)),
+      transparent 60%
+    ),
+    var(--background);
+}
+
+.nexus-aurora-a {
+  background: radial-gradient(circle, var(--aurora-a, rgb(255 252 245 / 0.92)), transparent 68%);
+}
+
+.nexus-aurora-b {
+  background: radial-gradient(circle, var(--aurora-b, rgb(226 228 231 / 0.78)), transparent 70%);
+}
+
+.nexus-aurora-c {
+  background: radial-gradient(circle, var(--aurora-c, rgb(216 224 216 / 0.6)), transparent 70%);
+}
+
+.dark .nexus-aurora-a {
+  background: radial-gradient(
+    circle,
+    var(--aurora-a-dark, rgb(255 255 255 / 0.07)),
+    transparent 68%
+  );
+}
+
+.dark .nexus-aurora-b {
+  background: radial-gradient(
+    circle,
+    var(--aurora-b-dark, rgb(190 196 204 / 0.07)),
+    transparent 70%
+  );
+}
+
+.dark .nexus-aurora-c {
+  background: radial-gradient(
+    circle,
+    var(--aurora-c-dark, rgb(160 172 160 / 0.055)),
+    transparent 70%
+  );
+}
+
+/* ---- Sand --------------------------------------------------------------- */
+:root[data-palette='sand'] {
+  --background: oklch(0.962 0.014 78);
+  --foreground: oklch(0.225 0.012 65);
+  --card: oklch(0.992 0.006 78);
+  --popover: oklch(0.995 0.005 78);
+  --primary: oklch(0.3 0.035 65);
+  --primary-foreground: oklch(0.985 0.006 78);
+  --secondary: oklch(0.94 0.014 78);
+  --muted: oklch(0.94 0.014 78);
+  --muted-foreground: oklch(0.5 0.018 65);
+  --accent: oklch(0.93 0.018 78);
+  --border: oklch(0.885 0.014 78);
+  --input: oklch(0.875 0.014 78);
+  --ring: oklch(0.3 0.035 65 / 30%);
+  --brand: oklch(0.32 0.035 65);
+  --brand-2: oklch(0.6 0.035 70);
+  --sidebar: oklch(0.985 0.008 78);
+  --sidebar-accent: oklch(0.94 0.014 78);
+  --sidebar-border: oklch(0.885 0.014 78);
+  --glass-bg: rgb(255 252 246 / 0.58);
+  --glass-bg-deep: rgb(255 253 249 / 0.74);
+  --ambient-top: rgb(255 250 240 / 0.92);
+  --aurora-a: rgb(255 248 235 / 0.92);
+  --aurora-b: rgb(240 228 208 / 0.72);
+  --aurora-c: rgb(228 214 190 / 0.55);
+}
+
+.dark[data-palette='sand'] {
+  --background: oklch(0.175 0.012 65);
+  --foreground: oklch(0.94 0.008 78);
+  --card: oklch(0.22 0.012 65);
+  --popover: oklch(0.205 0.012 65);
+  --primary: oklch(0.8 0.055 70);
+  --primary-foreground: oklch(0.18 0.012 65);
+  --secondary: oklch(0.265 0.012 65);
+  --muted: oklch(0.26 0.012 65);
+  --muted-foreground: oklch(0.69 0.014 70);
+  --accent: oklch(0.27 0.014 65);
+  --border: rgb(255 250 240 / 0.11);
+  --input: rgb(255 250 240 / 0.13);
+  --ring: rgb(255 250 240 / 0.3);
+  --brand: oklch(0.93 0.01 78);
+  --brand-2: oklch(0.68 0.02 70);
+  --sidebar: oklch(0.205 0.012 65);
+  --sidebar-accent: oklch(0.265 0.012 65);
+  --sidebar-border: rgb(255 250 240 / 0.09);
+  --glass-bg: rgb(34 30 25 / 0.55);
+  --glass-bg-deep: rgb(38 33 27 / 0.72);
+  --ambient-top-dark: rgb(255 236 210 / 0.06);
+  --aurora-a-dark: rgb(230 200 160 / 0.08);
+  --aurora-b-dark: rgb(200 170 130 / 0.06);
+  --aurora-c-dark: rgb(180 150 110 / 0.05);
+}
+
+/* ---- Sage --------------------------------------------------------------- */
+:root[data-palette='sage'] {
+  --background: oklch(0.963 0.01 145);
+  --foreground: oklch(0.22 0.01 150);
+  --card: oklch(0.993 0.005 145);
+  --popover: oklch(0.995 0.004 145);
+  --primary: oklch(0.3 0.03 155);
+  --primary-foreground: oklch(0.985 0.005 145);
+  --secondary: oklch(0.942 0.012 145);
+  --muted: oklch(0.942 0.012 145);
+  --muted-foreground: oklch(0.5 0.014 150);
+  --accent: oklch(0.932 0.014 145);
+  --border: oklch(0.885 0.012 145);
+  --input: oklch(0.875 0.012 145);
+  --ring: oklch(0.3 0.03 155 / 30%);
+  --brand: oklch(0.32 0.03 155);
+  --brand-2: oklch(0.6 0.03 150);
+  --sidebar: oklch(0.986 0.006 145);
+  --sidebar-accent: oklch(0.942 0.012 145);
+  --sidebar-border: oklch(0.885 0.012 145);
+  --glass-bg: rgb(250 253 248 / 0.58);
+  --glass-bg-deep: rgb(252 254 250 / 0.74);
+  --ambient-top: rgb(246 252 242 / 0.92);
+  --aurora-a: rgb(246 252 242 / 0.92);
+  --aurora-b: rgb(220 232 214 / 0.72);
+  --aurora-c: rgb(202 218 196 / 0.55);
+}
+
+.dark[data-palette='sage'] {
+  --background: oklch(0.17 0.01 150);
+  --foreground: oklch(0.94 0.006 145);
+  --card: oklch(0.215 0.01 150);
+  --popover: oklch(0.2 0.01 150);
+  --primary: oklch(0.79 0.045 152);
+  --primary-foreground: oklch(0.17 0.01 150);
+  --secondary: oklch(0.26 0.01 150);
+  --muted: oklch(0.255 0.01 150);
+  --muted-foreground: oklch(0.69 0.012 150);
+  --accent: oklch(0.265 0.012 150);
+  --border: rgb(244 252 244 / 0.11);
+  --input: rgb(244 252 244 / 0.13);
+  --ring: rgb(244 252 244 / 0.3);
+  --brand: oklch(0.93 0.008 145);
+  --brand-2: oklch(0.68 0.018 150);
+  --sidebar: oklch(0.2 0.01 150);
+  --sidebar-accent: oklch(0.26 0.01 150);
+  --sidebar-border: rgb(244 252 244 / 0.09);
+  --glass-bg: rgb(26 31 26 / 0.55);
+  --glass-bg-deep: rgb(30 36 30 / 0.72);
+  --ambient-top-dark: rgb(210 240 210 / 0.05);
+  --aurora-a-dark: rgb(180 220 180 / 0.07);
+  --aurora-b-dark: rgb(150 190 150 / 0.055);
+  --aurora-c-dark: rgb(130 170 130 / 0.045);
+}
+
+/* ---- Clay --------------------------------------------------------------- */
+:root[data-palette='clay'] {
+  --background: oklch(0.96 0.012 45);
+  --foreground: oklch(0.225 0.012 35);
+  --card: oklch(0.992 0.005 45);
+  --popover: oklch(0.995 0.004 45);
+  --primary: oklch(0.31 0.04 35);
+  --primary-foreground: oklch(0.985 0.005 45);
+  --secondary: oklch(0.94 0.012 45);
+  --muted: oklch(0.94 0.012 45);
+  --muted-foreground: oklch(0.5 0.016 35);
+  --accent: oklch(0.93 0.016 45);
+  --border: oklch(0.885 0.012 45);
+  --input: oklch(0.875 0.012 45);
+  --ring: oklch(0.31 0.04 35 / 30%);
+  --brand: oklch(0.33 0.04 35);
+  --brand-2: oklch(0.6 0.04 40);
+  --sidebar: oklch(0.985 0.007 45);
+  --sidebar-accent: oklch(0.94 0.012 45);
+  --sidebar-border: oklch(0.885 0.012 45);
+  --glass-bg: rgb(255 251 248 / 0.58);
+  --glass-bg-deep: rgb(255 253 250 / 0.74);
+  --ambient-top: rgb(255 246 240 / 0.92);
+  --aurora-a: rgb(255 246 240 / 0.92);
+  --aurora-b: rgb(238 222 212 / 0.72);
+  --aurora-c: rgb(224 202 190 / 0.55);
+}
+
+.dark[data-palette='clay'] {
+  --background: oklch(0.175 0.012 35);
+  --foreground: oklch(0.94 0.006 45);
+  --card: oklch(0.22 0.012 35);
+  --popover: oklch(0.205 0.012 35);
+  --primary: oklch(0.8 0.05 40);
+  --primary-foreground: oklch(0.18 0.012 35);
+  --secondary: oklch(0.265 0.012 35);
+  --muted: oklch(0.26 0.012 35);
+  --muted-foreground: oklch(0.69 0.014 40);
+  --accent: oklch(0.27 0.014 35);
+  --border: rgb(255 246 240 / 0.11);
+  --input: rgb(255 246 240 / 0.13);
+  --ring: rgb(255 246 240 / 0.3);
+  --brand: oklch(0.93 0.008 45);
+  --brand-2: oklch(0.68 0.022 40);
+  --sidebar: oklch(0.205 0.012 35);
+  --sidebar-accent: oklch(0.265 0.012 35);
+  --sidebar-border: rgb(255 246 240 / 0.09);
+  --glass-bg: rgb(34 29 26 / 0.55);
+  --glass-bg-deep: rgb(38 33 29 / 0.72);
+  --ambient-top-dark: rgb(255 225 210 / 0.05);
+  --aurora-a-dark: rgb(230 190 170 / 0.07);
+  --aurora-b-dark: rgb(205 165 145 / 0.055);
+  --aurora-c-dark: rgb(185 145 125 / 0.045);
+}
+
+/* ---- Mauve -------------------------------------------------------------- */
+:root[data-palette='mauve'] {
+  --background: oklch(0.962 0.01 330);
+  --foreground: oklch(0.22 0.01 325);
+  --card: oklch(0.993 0.004 330);
+  --popover: oklch(0.995 0.003 330);
+  --primary: oklch(0.31 0.03 330);
+  --primary-foreground: oklch(0.985 0.004 330);
+  --secondary: oklch(0.942 0.01 330);
+  --muted: oklch(0.942 0.01 330);
+  --muted-foreground: oklch(0.5 0.014 325);
+  --accent: oklch(0.932 0.012 330);
+  --border: oklch(0.885 0.01 330);
+  --input: oklch(0.875 0.01 330);
+  --ring: oklch(0.31 0.03 330 / 30%);
+  --brand: oklch(0.33 0.03 330);
+  --brand-2: oklch(0.6 0.03 330);
+  --sidebar: oklch(0.986 0.006 330);
+  --sidebar-accent: oklch(0.942 0.01 330);
+  --sidebar-border: oklch(0.885 0.01 330);
+  --glass-bg: rgb(254 250 253 / 0.58);
+  --glass-bg-deep: rgb(255 252 254 / 0.74);
+  --ambient-top: rgb(253 246 251 / 0.92);
+  --aurora-a: rgb(253 246 251 / 0.92);
+  --aurora-b: rgb(234 220 230 / 0.72);
+  --aurora-c: rgb(220 202 214 / 0.55);
+}
+
+.dark[data-palette='mauve'] {
+  --background: oklch(0.172 0.01 330);
+  --foreground: oklch(0.94 0.005 330);
+  --card: oklch(0.218 0.01 330);
+  --popover: oklch(0.203 0.01 330);
+  --primary: oklch(0.8 0.04 330);
+  --primary-foreground: oklch(0.17 0.01 330);
+  --secondary: oklch(0.262 0.01 330);
+  --muted: oklch(0.258 0.01 330);
+  --muted-foreground: oklch(0.69 0.012 330);
+  --accent: oklch(0.267 0.012 330);
+  --border: rgb(252 244 250 / 0.11);
+  --input: rgb(252 244 250 / 0.13);
+  --ring: rgb(252 244 250 / 0.3);
+  --brand: oklch(0.93 0.006 330);
+  --brand-2: oklch(0.68 0.018 330);
+  --sidebar: oklch(0.203 0.01 330);
+  --sidebar-accent: oklch(0.262 0.01 330);
+  --sidebar-border: rgb(252 244 250 / 0.09);
+  --glass-bg: rgb(31 27 30 / 0.55);
+  --glass-bg-deep: rgb(36 31 35 / 0.72);
+  --ambient-top-dark: rgb(240 210 230 / 0.05);
+  --aurora-a-dark: rgb(220 180 205 / 0.07);
+  --aurora-b-dark: rgb(195 155 180 / 0.055);
+  --aurora-c-dark: rgb(175 135 160 / 0.045);
+}
+
+/* ---- Mist --------------------------------------------------------------- */
+:root[data-palette='mist'] {
+  --background: oklch(0.963 0.006 230);
+  --foreground: oklch(0.22 0.008 235);
+  --card: oklch(0.993 0.003 230);
+  --popover: oklch(0.995 0.002 230);
+  --primary: oklch(0.3 0.02 235);
+  --primary-foreground: oklch(0.985 0.003 230);
+  --secondary: oklch(0.942 0.008 230);
+  --muted: oklch(0.942 0.008 230);
+  --muted-foreground: oklch(0.5 0.01 235);
+  --accent: oklch(0.932 0.01 230);
+  --border: oklch(0.885 0.008 230);
+  --input: oklch(0.875 0.008 230);
+  --ring: oklch(0.3 0.02 235 / 30%);
+  --brand: oklch(0.32 0.02 235);
+  --brand-2: oklch(0.6 0.02 235);
+  --sidebar: oklch(0.986 0.004 230);
+  --sidebar-accent: oklch(0.942 0.008 230);
+  --sidebar-border: oklch(0.885 0.008 230);
+  --glass-bg: rgb(250 252 253 / 0.58);
+  --glass-bg-deep: rgb(252 253 254 / 0.74);
+  --ambient-top: rgb(246 250 252 / 0.92);
+  --aurora-a: rgb(246 250 252 / 0.92);
+  --aurora-b: rgb(220 226 230 / 0.72);
+  --aurora-c: rgb(204 212 218 / 0.55);
+}
+
+.dark[data-palette='mist'] {
+  --background: oklch(0.168 0.006 235);
+  --foreground: oklch(0.94 0.004 230);
+  --card: oklch(0.212 0.006 235);
+  --popover: oklch(0.198 0.006 235);
+  --primary: oklch(0.8 0.025 235);
+  --primary-foreground: oklch(0.17 0.006 235);
+  --secondary: oklch(0.258 0.006 235);
+  --muted: oklch(0.254 0.006 235);
+  --muted-foreground: oklch(0.69 0.008 235);
+  --accent: oklch(0.263 0.008 235);
+  --border: rgb(244 248 252 / 0.11);
+  --input: rgb(244 248 252 / 0.13);
+  --ring: rgb(244 248 252 / 0.3);
+  --brand: oklch(0.93 0.004 230);
+  --brand-2: oklch(0.68 0.012 235);
+  --sidebar: oklch(0.198 0.006 235);
+  --sidebar-accent: oklch(0.258 0.006 235);
+  --sidebar-border: rgb(244 248 252 / 0.09);
+  --glass-bg: rgb(26 29 31 / 0.55);
+  --glass-bg-deep: rgb(30 34 36 / 0.72);
+  --ambient-top-dark: rgb(220 232 240 / 0.05);
+  --aurora-a-dark: rgb(190 205 215 / 0.07);
+  --aurora-b-dark: rgb(165 180 190 / 0.055);
+  --aurora-c-dark: rgb(145 160 170 / 0.045);
+}
+
+/* -------------------------------------------------------------------------
+ * NEXUS 1.1 — live ambient field and micro-motion
+ *
+ * The palette layer above keeps every surface neutral. This layer gives the
+ * window a slow, tinted light field and a barely visible grid, then unifies
+ * the timing of switches, accordions, navigation and page changes on the
+ * same 200 ms spring-like curve.
+ * ---------------------------------------------------------------------- */
+
+@keyframes nexus-aurora-glow {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes nexus-ambient-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nexus-grid-pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes nexus-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+[data-slot='accordion-content'][data-state='open'] {
+  animation: nexus-accordion-down 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-slot='accordion-content'][data-state='closed'] {
+  animation: nexus-accordion-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nexus-aurora {
+  will-change: transform, opacity;
+  filter: blur(88px) saturate(128%);
+  transform: translateZ(0);
+}
+
+.nexus-aurora-a {
+  background:
+    radial-gradient(circle at 38% 36%, rgb(96 165 250 / 0.34), transparent 62%),
+    radial-gradient(circle at 68% 64%, rgb(45 212 191 / 0.22), transparent 70%);
+  opacity: 0.62;
+  animation:
+    nexus-drift-a 32s ease-in-out infinite alternate,
+    nexus-aurora-glow 13s ease-in-out infinite;
+}
+
+.nexus-aurora-b {
+  background:
+    radial-gradient(circle at 56% 42%, rgb(167 139 250 / 0.28), transparent 66%),
+    radial-gradient(circle at 34% 66%, rgb(125 211 252 / 0.2), transparent 72%);
+  opacity: 0.54;
+  animation:
+    nexus-drift-b 38s ease-in-out infinite alternate,
+    nexus-aurora-glow 17s ease-in-out infinite reverse;
+}
+
+.nexus-aurora-c {
+  background:
+    radial-gradient(circle at 44% 48%, rgb(110 231 183 / 0.24), transparent 66%),
+    radial-gradient(circle at 70% 40%, rgb(253 230 138 / 0.16), transparent 74%);
+  opacity: 0.48;
+  animation:
+    nexus-drift-c 44s ease-in-out infinite alternate,
+    nexus-aurora-glow 19s ease-in-out infinite;
+}
+
+.dark .nexus-aurora-a {
+  background:
+    radial-gradient(circle at 38% 36%, rgb(59 130 246 / 0.17), transparent 64%),
+    radial-gradient(circle at 68% 64%, rgb(20 184 166 / 0.1), transparent 72%);
+  opacity: 0.54;
+}
+
+.dark .nexus-aurora-b {
+  background:
+    radial-gradient(circle at 56% 42%, rgb(139 92 246 / 0.13), transparent 67%),
+    radial-gradient(circle at 34% 66%, rgb(14 165 233 / 0.09), transparent 73%);
+  opacity: 0.5;
+}
+
+.dark .nexus-aurora-c {
+  background:
+    radial-gradient(circle at 44% 48%, rgb(16 185 129 / 0.11), transparent 68%),
+    radial-gradient(circle at 70% 40%, rgb(234 179 8 / 0.05), transparent 75%);
+  opacity: 0.46;
+}
+
+/* A rotating, almost invisible light sweep across the whole window. */
+.nexus-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgb(96 165 250 / 0.055) 58deg,
+    transparent 128deg,
+    rgb(45 212 191 / 0.045) 208deg,
+    transparent 286deg,
+    rgb(167 139 250 / 0.04) 330deg,
+    transparent 360deg
+  );
+  animation: nexus-ambient-spin 140s linear infinite;
+}
+
+.dark .nexus-backdrop::after {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgb(96 165 250 / 0.04) 58deg,
+    transparent 128deg,
+    rgb(45 212 191 / 0.035) 208deg,
+    transparent 286deg,
+    rgb(167 139 250 / 0.03) 330deg,
+    transparent 360deg
+  );
+}
+
+/* The grid is re-enabled with a soft top-down fade so it reads as depth
+   rather than as a technical overlay. */
+.nexus-backdrop-grid,
+.dark .nexus-backdrop-grid {
+  display: block;
+  opacity: 0.26;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+  animation: nexus-grid-pan 34s linear infinite;
+}
+
+.dark .nexus-backdrop-grid {
+  opacity: 0.34;
+}
+
+/* ---- Unified micro-motion ------------------------------------------------ */
+
+[data-slot='switch'],
+[data-slot='switch-thumb'],
+[data-slot='accordion-trigger'],
+[data-slot='accordion-content'],
+[data-slot='tabs-trigger'],
+[data-slot='sidebar-menu-button'],
+[data-slot='sidebar-menu-sub-button'],
+.nexus-nav-item {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-enter {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nexus-stagger > * {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-aurora,
+  .nexus-aurora-a,
+  .nexus-aurora-b,
+  .nexus-aurora-c,
+  .nexus-backdrop::after,
+  .nexus-backdrop-grid {
+    animation: none !important;
+  }
+
+  [data-slot='switch'],
+  [data-slot='switch-thumb'],
+  [data-slot='accordion-trigger'],
+  [data-slot='accordion-content'],
+  [data-slot='tabs-trigger'],
+  [data-slot='sidebar-menu-button'],
+  [data-slot='sidebar-menu-sub-button'],
+  .nexus-nav-item {
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================================
+ * NETLYFLY 1.1 — neutral palettes, backdrop modes, horizontal navigation
+ * ========================================================================= */
+
+/* ---- Porcelain (pure white / near black) -------------------------------- */
+:root[data-palette='porcelain'] {
+  --background: oklch(0.991 0.001 90);
+  --foreground: oklch(0.19 0.004 255);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.22 0.005 255);
+  --primary-foreground: oklch(0.993 0 0);
+  --secondary: oklch(0.963 0.0015 90);
+  --muted: oklch(0.963 0.0015 90);
+  --muted-foreground: oklch(0.5 0.005 255);
+  --accent: oklch(0.955 0.002 90);
+  --border: oklch(0.912 0.002 90);
+  --input: oklch(0.9 0.002 90);
+  --ring: oklch(0.22 0.005 255 / 30%);
+  --brand: oklch(0.24 0.005 255);
+  --brand-2: oklch(0.6 0.006 250);
+  --sidebar: oklch(0.996 0.001 90);
+  --sidebar-accent: oklch(0.963 0.0015 90);
+  --sidebar-border: oklch(0.912 0.002 90);
+  --glass-bg: rgb(255 255 255 / 0.66);
+  --glass-bg-deep: rgb(255 255 255 / 0.82);
+  --ambient-top: rgb(255 255 255 / 0.96);
+  --aurora-a: rgb(255 255 255 / 0.9);
+  --aurora-b: rgb(245 246 248 / 0.7);
+  --aurora-c: rgb(233 235 239 / 0.5);
+}
+
+.dark[data-palette='porcelain'] {
+  --background: oklch(0.155 0.003 255);
+  --foreground: oklch(0.955 0.002 90);
+  --card: oklch(0.198 0.004 255);
+  --popover: oklch(0.185 0.004 255);
+  --primary: oklch(0.96 0.002 90);
+  --primary-foreground: oklch(0.16 0.004 255);
+  --secondary: oklch(0.245 0.004 255);
+  --muted: oklch(0.24 0.004 255);
+  --muted-foreground: oklch(0.69 0.005 250);
+  --accent: oklch(0.25 0.005 255);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.28);
+  --brand: oklch(0.95 0.002 90);
+  --brand-2: oklch(0.66 0.006 250);
+  --sidebar: oklch(0.185 0.004 255);
+  --sidebar-accent: oklch(0.245 0.004 255);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --glass-bg: rgb(24 24 26 / 0.56);
+  --glass-bg-deep: rgb(28 28 30 / 0.74);
+  --ambient-top-dark: rgb(255 255 255 / 0.045);
+  --aurora-a-dark: rgb(255 255 255 / 0.05);
+  --aurora-b-dark: rgb(210 214 220 / 0.045);
+  --aurora-c-dark: rgb(170 176 184 / 0.035);
+}
+
+/* ---- Ash (soft grey) ---------------------------------------------------- */
+:root[data-palette='ash'] {
+  --background: oklch(0.938 0.003 250);
+  --foreground: oklch(0.215 0.005 255);
+  --card: oklch(0.975 0.002 250);
+  --popover: oklch(0.982 0.002 250);
+  --primary: oklch(0.255 0.006 255);
+  --primary-foreground: oklch(0.975 0.002 250);
+  --secondary: oklch(0.912 0.004 250);
+  --muted: oklch(0.912 0.004 250);
+  --muted-foreground: oklch(0.49 0.006 255);
+  --accent: oklch(0.905 0.005 250);
+  --border: oklch(0.862 0.005 250);
+  --input: oklch(0.85 0.005 250);
+  --ring: oklch(0.255 0.006 255 / 30%);
+  --brand: oklch(0.27 0.006 255);
+  --brand-2: oklch(0.6 0.008 250);
+  --sidebar: oklch(0.958 0.003 250);
+  --sidebar-accent: oklch(0.912 0.004 250);
+  --sidebar-border: oklch(0.862 0.005 250);
+  --glass-bg: rgb(246 247 249 / 0.6);
+  --glass-bg-deep: rgb(249 250 251 / 0.78);
+  --ambient-top: rgb(248 249 251 / 0.94);
+  --aurora-a: rgb(248 249 251 / 0.9);
+  --aurora-b: rgb(226 229 233 / 0.7);
+  --aurora-c: rgb(208 212 218 / 0.5);
+}
+
+.dark[data-palette='ash'] {
+  --background: oklch(0.185 0.004 255);
+  --foreground: oklch(0.935 0.003 90);
+  --card: oklch(0.225 0.005 255);
+  --popover: oklch(0.212 0.005 255);
+  --primary: oklch(0.93 0.003 90);
+  --primary-foreground: oklch(0.19 0.004 255);
+  --secondary: oklch(0.27 0.005 255);
+  --muted: oklch(0.265 0.005 255);
+  --muted-foreground: oklch(0.7 0.005 250);
+  --accent: oklch(0.275 0.006 255);
+  --border: rgb(255 255 255 / 0.11);
+  --input: rgb(255 255 255 / 0.13);
+  --ring: rgb(255 255 255 / 0.3);
+  --brand: oklch(0.93 0.003 90);
+  --brand-2: oklch(0.68 0.008 250);
+  --sidebar: oklch(0.212 0.005 255);
+  --sidebar-accent: oklch(0.27 0.005 255);
+  --sidebar-border: rgb(255 255 255 / 0.09);
+  --glass-bg: rgb(31 32 34 / 0.56);
+  --glass-bg-deep: rgb(36 37 39 / 0.74);
+  --ambient-top-dark: rgb(235 238 242 / 0.05);
+  --aurora-a-dark: rgb(210 214 220 / 0.06);
+  --aurora-b-dark: rgb(180 186 194 / 0.05);
+  --aurora-c-dark: rgb(150 156 164 / 0.04);
+}
+
+/* ---- Graphite (dark neutral) ------------------------------------------- */
+:root[data-palette='graphite'] {
+  --background: oklch(0.9 0.004 255);
+  --foreground: oklch(0.205 0.005 255);
+  --card: oklch(0.945 0.003 255);
+  --popover: oklch(0.955 0.003 255);
+  --primary: oklch(0.24 0.006 255);
+  --primary-foreground: oklch(0.95 0.003 255);
+  --secondary: oklch(0.875 0.005 255);
+  --muted: oklch(0.875 0.005 255);
+  --muted-foreground: oklch(0.47 0.007 255);
+  --accent: oklch(0.865 0.006 255);
+  --border: oklch(0.822 0.006 255);
+  --input: oklch(0.81 0.006 255);
+  --ring: oklch(0.24 0.006 255 / 30%);
+  --brand: oklch(0.26 0.006 255);
+  --brand-2: oklch(0.58 0.008 255);
+  --sidebar: oklch(0.922 0.004 255);
+  --sidebar-accent: oklch(0.875 0.005 255);
+  --sidebar-border: oklch(0.822 0.006 255);
+  --glass-bg: rgb(228 230 233 / 0.6);
+  --glass-bg-deep: rgb(236 238 241 / 0.78);
+  --ambient-top: rgb(236 238 241 / 0.94);
+  --aurora-a: rgb(236 238 241 / 0.9);
+  --aurora-b: rgb(212 215 219 / 0.7);
+  --aurora-c: rgb(192 196 202 / 0.5);
+}
+
+.dark[data-palette='graphite'] {
+  --background: oklch(0.135 0.004 255);
+  --foreground: oklch(0.94 0.003 90);
+  --card: oklch(0.178 0.005 255);
+  --popover: oklch(0.165 0.005 255);
+  --primary: oklch(0.935 0.003 90);
+  --primary-foreground: oklch(0.14 0.004 255);
+  --secondary: oklch(0.225 0.005 255);
+  --muted: oklch(0.22 0.005 255);
+  --muted-foreground: oklch(0.67 0.006 250);
+  --accent: oklch(0.23 0.006 255);
+  --border: rgb(255 255 255 / 0.105);
+  --input: rgb(255 255 255 / 0.125);
+  --ring: rgb(255 255 255 / 0.28);
+  --brand: oklch(0.94 0.003 90);
+  --brand-2: oklch(0.64 0.008 250);
+  --sidebar: oklch(0.165 0.005 255);
+  --sidebar-accent: oklch(0.225 0.005 255);
+  --sidebar-border: rgb(255 255 255 / 0.085);
+  --glass-bg: rgb(20 20 22 / 0.56);
+  --glass-bg-deep: rgb(24 24 26 / 0.74);
+  --ambient-top-dark: rgb(255 255 255 / 0.04);
+  --aurora-a-dark: rgb(255 255 255 / 0.045);
+  --aurora-b-dark: rgb(200 204 210 / 0.04);
+  --aurora-c-dark: rgb(160 164 172 / 0.03);
+}
+
+/* ---- Ocean -------------------------------------------------------------- */
+:root[data-palette='ocean'] {
+  --background: oklch(0.962 0.013 215);
+  --foreground: oklch(0.215 0.014 235);
+  --card: oklch(0.993 0.005 215);
+  --popover: oklch(0.995 0.004 215);
+  --primary: oklch(0.3 0.05 235);
+  --primary-foreground: oklch(0.985 0.005 215);
+  --secondary: oklch(0.942 0.012 215);
+  --muted: oklch(0.942 0.012 215);
+  --muted-foreground: oklch(0.5 0.02 235);
+  --accent: oklch(0.932 0.014 215);
+  --border: oklch(0.885 0.012 215);
+  --input: oklch(0.875 0.012 215);
+  --ring: oklch(0.3 0.05 235 / 30%);
+  --brand: oklch(0.32 0.05 235);
+  --brand-2: oklch(0.6 0.06 220);
+  --sidebar: oklch(0.986 0.007 215);
+  --sidebar-accent: oklch(0.942 0.012 215);
+  --sidebar-border: oklch(0.885 0.012 215);
+  --glass-bg: rgb(248 253 255 / 0.58);
+  --glass-bg-deep: rgb(251 254 255 / 0.75);
+  --ambient-top: rgb(244 251 255 / 0.93);
+  --aurora-a: rgb(244 251 255 / 0.92);
+  --aurora-b: rgb(214 232 240 / 0.72);
+  --aurora-c: rgb(194 218 230 / 0.55);
+}
+
+.dark[data-palette='ocean'] {
+  --background: oklch(0.165 0.012 235);
+  --foreground: oklch(0.94 0.006 215);
+  --card: oklch(0.21 0.014 235);
+  --popover: oklch(0.195 0.014 235);
+  --primary: oklch(0.8 0.055 220);
+  --primary-foreground: oklch(0.165 0.012 235);
+  --secondary: oklch(0.255 0.014 235);
+  --muted: oklch(0.25 0.014 235);
+  --muted-foreground: oklch(0.69 0.014 225);
+  --accent: oklch(0.26 0.016 235);
+  --border: rgb(226 245 255 / 0.11);
+  --input: rgb(226 245 255 / 0.13);
+  --ring: rgb(226 245 255 / 0.3);
+  --brand: oklch(0.93 0.008 215);
+  --brand-2: oklch(0.68 0.03 225);
+  --sidebar: oklch(0.195 0.014 235);
+  --sidebar-accent: oklch(0.255 0.014 235);
+  --sidebar-border: rgb(226 245 255 / 0.09);
+  --glass-bg: rgb(22 30 34 / 0.56);
+  --glass-bg-deep: rgb(26 35 40 / 0.74);
+  --ambient-top-dark: rgb(190 235 255 / 0.05);
+  --aurora-a-dark: rgb(120 200 230 / 0.075);
+  --aurora-b-dark: rgb(90 170 205 / 0.06);
+  --aurora-c-dark: rgb(70 145 180 / 0.045);
+}
+
+/* ---- Forest ------------------------------------------------------------- */
+:root[data-palette='forest'] {
+  --background: oklch(0.96 0.012 145);
+  --foreground: oklch(0.215 0.012 150);
+  --card: oklch(0.992 0.005 145);
+  --popover: oklch(0.995 0.004 145);
+  --primary: oklch(0.3 0.04 155);
+  --primary-foreground: oklch(0.985 0.005 145);
+  --secondary: oklch(0.94 0.012 145);
+  --muted: oklch(0.94 0.012 145);
+  --muted-foreground: oklch(0.49 0.016 150);
+  --accent: oklch(0.93 0.014 145);
+  --border: oklch(0.882 0.012 145);
+  --input: oklch(0.872 0.012 145);
+  --ring: oklch(0.3 0.04 155 / 30%);
+  --brand: oklch(0.31 0.04 155);
+  --brand-2: oklch(0.58 0.04 150);
+  --sidebar: oklch(0.985 0.007 145);
+  --sidebar-accent: oklch(0.94 0.012 145);
+  --sidebar-border: oklch(0.882 0.012 145);
+  --glass-bg: rgb(249 254 248 / 0.58);
+  --glass-bg-deep: rgb(251 255 250 / 0.75);
+  --ambient-top: rgb(245 252 243 / 0.93);
+  --aurora-a: rgb(245 252 243 / 0.92);
+  --aurora-b: rgb(214 232 210 / 0.72);
+  --aurora-c: rgb(194 216 190 / 0.55);
+}
+
+.dark[data-palette='forest'] {
+  --background: oklch(0.16 0.012 150);
+  --foreground: oklch(0.94 0.006 145);
+  --card: oklch(0.205 0.014 150);
+  --popover: oklch(0.19 0.014 150);
+  --primary: oklch(0.8 0.05 150);
+  --primary-foreground: oklch(0.16 0.012 150);
+  --secondary: oklch(0.25 0.014 150);
+  --muted: oklch(0.245 0.014 150);
+  --muted-foreground: oklch(0.69 0.012 148);
+  --accent: oklch(0.255 0.016 150);
+  --border: rgb(230 250 230 / 0.11);
+  --input: rgb(230 250 230 / 0.13);
+  --ring: rgb(230 250 230 / 0.3);
+  --brand: oklch(0.93 0.008 145);
+  --brand-2: oklch(0.68 0.025 148);
+  --sidebar: oklch(0.19 0.014 150);
+  --sidebar-accent: oklch(0.25 0.014 150);
+  --sidebar-border: rgb(230 250 230 / 0.09);
+  --glass-bg: rgb(22 30 24 / 0.56);
+  --glass-bg-deep: rgb(26 35 28 / 0.74);
+  --ambient-top-dark: rgb(195 245 205 / 0.05);
+  --aurora-a-dark: rgb(130 220 160 / 0.07);
+  --aurora-b-dark: rgb(100 190 130 / 0.055);
+  --aurora-c-dark: rgb(80 160 110 / 0.045);
+}
+
+/* ---- Backdrop modes ----------------------------------------------------- */
+:root[data-backdrop='pure'] .nexus-backdrop {
+  background: var(--background);
+}
+
+:root[data-backdrop='pure'] .nexus-aurora,
+:root[data-backdrop='pure'] .nexus-backdrop-grid,
+:root[data-backdrop='pure'] .nexus-backdrop-grain,
+:root[data-backdrop='pure'] .nexus-backdrop-vignette,
+:root[data-backdrop='pure'] .nexus-backdrop::after {
+  display: none !important;
+}
+
+:root[data-backdrop='pure'] .nexus-glass {
+  backdrop-filter: blur(18px) saturate(112%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 18px 38px -34px rgb(20 20 22 / 0.35);
+}
+
+:root[data-backdrop='pure'].dark .nexus-glass {
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 20px 42px -34px rgb(0 0 0 / 0.9);
+}
+
+:root[data-backdrop='soft'] .nexus-backdrop-grid {
+  display: none !important;
+}
+
+:root[data-backdrop='soft'] .nexus-backdrop::after {
+  opacity: 0.6;
+}
+
+/* ---- Horizontal top / bottom navigation --------------------------------- */
+.nexus-topnav {
+  position: fixed;
+  left: 50%;
+  z-index: 70;
+  display: flex;
+  width: min(calc(100% - 1.25rem), 920px);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: var(--glass-bg-deep);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(48px) saturate(170%);
+  -webkit-backdrop-filter: blur(48px) saturate(170%);
+  transform: translateX(-50%);
+}
+
+.nexus-topnav.is-top {
+  top: 0.55rem;
+}
+
+.nexus-topnav.is-bottom {
+  bottom: 0.55rem;
+}
+
+.nexus-topnav-brand {
+  display: flex;
+  min-width: 0;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.nexus-topnav-items {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nexus-topnav-items::-webkit-scrollbar {
+  display: none;
+}
+
+.nexus-topnav-item {
+  display: inline-flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    color 160ms ease,
+    background-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.nexus-topnav-item:hover {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  color: var(--foreground);
+}
+
+.nexus-topnav-item.is-active {
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 22%, transparent);
+}
+
+.dark .nexus-topnav-item.is-active {
+  background: color-mix(in oklab, var(--brand) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+.nexus-topnav-meta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-right: 0.35rem;
+}
+
+.nexus-shell[data-nav='top'] .main {
+  padding-top: 4.4rem;
+}
+
+.nexus-shell[data-nav='bottom'] .main {
+  padding-bottom: 4.6rem;
+}
+
+/* ---- Startup conflict overlay ------------------------------------------- */
+.nexus-conflict-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  animation: nexus-conflict-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nexus-conflict-overlay.is-closing {
+  animation: nexus-conflict-out 0.18s ease both;
+}
+
+.nexus-conflict-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 10 12 / 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .nexus-conflict-scrim {
+  background: rgb(0 0 0 / 0.74);
+}
+
+.nexus-conflict-card {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 42%),
+    color-mix(in oklab, var(--background) 96%, transparent);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-edge);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  animation: nexus-conflict-card-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nexus-conflict-icon {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+@keyframes nexus-conflict-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-conflict-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nexus-conflict-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .nexus-topnav {
+    width: calc(100% - 0.75rem);
+  }
+
+  .nexus-topnav-brand > div {
+    display: none;
+  }
+
+  .nexus-shell[data-nav='top'] .main {
+    padding-top: 4.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-conflict-overlay,
+  .nexus-conflict-overlay.is-closing,
+  .nexus-conflict-card {
+    animation: none !important;
+  }
+}
+
+/* ---- Paper (pure white, neutral) ---------------------------------------- */
+:root[data-palette='paper'] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.995 0 0);
+  --secondary: oklch(0.966 0 0);
+  --muted: oklch(0.966 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.958 0 0);
+  --border: oklch(0.906 0 0);
+  --input: oklch(0.895 0 0);
+  --ring: oklch(0.2 0 0 / 30%);
+  --brand: oklch(0.2 0 0);
+  --brand-2: oklch(0.58 0 0);
+  --sidebar: oklch(1 0 0);
+  --sidebar-accent: oklch(0.966 0 0);
+  --sidebar-border: oklch(0.906 0 0);
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-deep: rgb(255 255 255 / 0.8);
+  --ambient-top: rgb(255 255 255 / 0.97);
+  --aurora-a: rgb(255 255 255 / 0.92);
+  --aurora-b: rgb(244 244 245 / 0.72);
+  --aurora-c: rgb(228 228 230 / 0.5);
+}
+
+.dark[data-palette='paper'] {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.965 0 0);
+  --card: oklch(0.175 0 0);
+  --popover: oklch(0.16 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.14 0 0);
+  --secondary: oklch(0.22 0 0);
+  --muted: oklch(0.215 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.23 0 0);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.28);
+  --brand: oklch(0.96 0 0);
+  --brand-2: oklch(0.64 0 0);
+  --sidebar: oklch(0.16 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --glass-bg: rgb(20 20 21 / 0.56);
+  --glass-bg-deep: rgb(24 24 25 / 0.74);
+  --ambient-top-dark: rgb(255 255 255 / 0.04);
+  --aurora-a-dark: rgb(255 255 255 / 0.05);
+  --aurora-b-dark: rgb(214 214 216 / 0.04);
+  --aurora-c-dark: rgb(170 170 174 / 0.03);
+}
+
+/* ---- Slate (cool grey) --------------------------------------------------- */
+:root[data-palette='slate'] {
+  --background: oklch(0.93 0.006 250);
+  --foreground: oklch(0.2 0.012 255);
+  --card: oklch(0.968 0.005 250);
+  --popover: oklch(0.975 0.004 250);
+  --primary: oklch(0.25 0.025 255);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.952 0.006 250);
+  --muted: oklch(0.95 0.006 250);
+  --muted-foreground: oklch(0.49 0.012 255);
+  --accent: oklch(0.94 0.008 250);
+  --border: oklch(0.885 0.008 250);
+  --input: oklch(0.87 0.008 250);
+  --ring: oklch(0.25 0.025 255 / 30%);
+  --brand: oklch(0.27 0.028 255);
+  --brand-2: oklch(0.6 0.03 250);
+  --sidebar: oklch(0.976 0.004 250);
+  --sidebar-accent: oklch(0.952 0.006 250);
+  --sidebar-border: oklch(0.885 0.008 250);
+  --glass-bg: rgb(248 250 252 / 0.64);
+  --glass-bg-deep: rgb(248 250 252 / 0.82);
+  --ambient-top: rgb(255 255 255 / 0.96);
+  --aurora-a: rgb(238 242 248 / 0.9);
+  --aurora-b: rgb(224 230 238 / 0.7);
+  --aurora-c: rgb(206 214 224 / 0.5);
+}
+
+.dark[data-palette='slate'] {
+  --background: oklch(0.155 0.012 255);
+  --foreground: oklch(0.955 0.006 250);
+  --card: oklch(0.2 0.014 255);
+  --popover: oklch(0.185 0.014 255);
+  --primary: oklch(0.95 0.008 250);
+  --primary-foreground: oklch(0.16 0.014 255);
+  --secondary: oklch(0.245 0.014 255);
+  --muted: oklch(0.24 0.014 255);
+  --muted-foreground: oklch(0.7 0.012 250);
+  --accent: oklch(0.255 0.016 255);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.28);
+  --brand: oklch(0.95 0.008 250);
+  --brand-2: oklch(0.66 0.03 250);
+  --sidebar: oklch(0.185 0.014 255);
+  --sidebar-accent: oklch(0.245 0.014 255);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --glass-bg: rgb(22 25 31 / 0.56);
+  --glass-bg-deep: rgb(26 30 37 / 0.74);
+  --ambient-top-dark: rgb(255 255 255 / 0.045);
+  --aurora-a-dark: rgb(190 204 224 / 0.06);
+  --aurora-b-dark: rgb(160 176 200 / 0.045);
+  --aurora-c-dark: rgb(130 148 176 / 0.035);
+}
+
+/* ---- Stone (warm grey) --------------------------------------------------- */
+:root[data-palette='stone'] {
+  --background: oklch(0.935 0.004 80);
+  --foreground: oklch(0.2 0.006 70);
+  --card: oklch(0.97 0.003 80);
+  --popover: oklch(0.977 0.003 80);
+  --primary: oklch(0.26 0.012 60);
+  --primary-foreground: oklch(0.992 0 0);
+  --secondary: oklch(0.955 0.004 80);
+  --muted: oklch(0.953 0.004 80);
+  --muted-foreground: oklch(0.49 0.006 70);
+  --accent: oklch(0.945 0.005 80);
+  --border: oklch(0.89 0.005 80);
+  --input: oklch(0.875 0.005 80);
+  --ring: oklch(0.26 0.012 60 / 30%);
+  --brand: oklch(0.28 0.014 60);
+  --brand-2: oklch(0.61 0.014 70);
+  --sidebar: oklch(0.978 0.003 80);
+  --sidebar-accent: oklch(0.955 0.004 80);
+  --sidebar-border: oklch(0.89 0.005 80);
+  --glass-bg: rgb(250 249 247 / 0.64);
+  --glass-bg-deep: rgb(250 249 247 / 0.82);
+  --ambient-top: rgb(255 255 255 / 0.96);
+  --aurora-a: rgb(246 244 240 / 0.9);
+  --aurora-b: rgb(236 232 226 / 0.7);
+  --aurora-c: rgb(222 217 209 / 0.5);
+}
+
+.dark[data-palette='stone'] {
+  --background: oklch(0.16 0.005 70);
+  --foreground: oklch(0.955 0.003 80);
+  --card: oklch(0.205 0.006 70);
+  --popover: oklch(0.19 0.006 70);
+  --primary: oklch(0.95 0.004 80);
+  --primary-foreground: oklch(0.17 0.006 70);
+  --secondary: oklch(0.25 0.006 70);
+  --muted: oklch(0.245 0.006 70);
+  --muted-foreground: oklch(0.7 0.005 75);
+  --accent: oklch(0.26 0.007 70);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(255 255 255 / 0.28);
+  --brand: oklch(0.95 0.004 80);
+  --brand-2: oklch(0.67 0.012 75);
+  --sidebar: oklch(0.19 0.006 70);
+  --sidebar-accent: oklch(0.25 0.006 70);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --glass-bg: rgb(26 24 22 / 0.56);
+  --glass-bg-deep: rgb(31 29 27 / 0.74);
+  --ambient-top-dark: rgb(255 255 255 / 0.045);
+  --aurora-a-dark: rgb(236 228 216 / 0.055);
+  --aurora-b-dark: rgb(204 194 180 / 0.045);
+  --aurora-c-dark: rgb(168 158 146 / 0.035);
+}
+
+/* ---- Noir (true black) --------------------------------------------------- */
+:root[data-palette='noir'] {
+  --background: oklch(0.972 0 0);
+  --foreground: oklch(0.1 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.1 0 0);
+  --primary-foreground: oklch(0.995 0 0);
+  --secondary: oklch(0.945 0 0);
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.93 0 0);
+  --border: oklch(0.875 0 0);
+  --input: oklch(0.86 0 0);
+  --ring: oklch(0.1 0 0 / 34%);
+  --brand: oklch(0.1 0 0);
+  --brand-2: oklch(0.55 0 0);
+  --sidebar: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.945 0 0);
+  --sidebar-border: oklch(0.875 0 0);
+  --glass-bg: rgb(255 255 255 / 0.6);
+  --glass-bg-deep: rgb(255 255 255 / 0.8);
+  --ambient-top: rgb(255 255 255 / 0.97);
+  --aurora-a: rgb(255 255 255 / 0.94);
+  --aurora-b: rgb(240 240 240 / 0.72);
+  --aurora-c: rgb(220 220 220 / 0.5);
+}
+
+.dark[data-palette='noir'] {
+  --background: oklch(0.09 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.14 0 0);
+  --popover: oklch(0.125 0 0);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.18 0 0);
+  --muted: oklch(0.175 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.19 0 0);
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.11);
+  --ring: rgb(255 255 255 / 0.3);
+  --brand: oklch(0.99 0 0);
+  --brand-2: oklch(0.62 0 0);
+  --sidebar: oklch(0.115 0 0);
+  --sidebar-accent: oklch(0.18 0 0);
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --glass-bg: rgb(8 8 9 / 0.62);
+  --glass-bg-deep: rgb(10 10 11 / 0.8);
+  --ambient-top-dark: rgb(255 255 255 / 0.035);
+  --aurora-a-dark: rgb(255 255 255 / 0.045);
+  --aurora-b-dark: rgb(200 200 200 / 0.035);
+  --aurora-c-dark: rgb(150 150 150 / 0.028);
+}
+
+/* -------------------------------------------------------------------------
+ * AURORA NOIR — single-hue northern lights driven by --aurora-color.
+ * The background is intentionally independent from the palette: every
+ * palette paints its surfaces on top of the same deep night sky. The hue is
+ * configurable in Settings, so the whole field always reads as one colour.
+ * ---------------------------------------------------------------------- */
+
+:root {
+  --aurora-color: #ffffff;
+  /* Pointer state, updated from App.tsx. Kept on <html> so the ambient layers
+     can react without re-rendering React. Only transforms read these values —
+     never background gradients — so a mouse move costs one composite instead
+     of a full backdrop repaint. */
+  --pointer-glow: 0;
+  --px: 0;
+  --py: 0;
+}
+
+/* The field is alive: three large bodies drift, breathe and react to the
+   pointer. In light mode the same bodies are multiplied over a white base,
+   which keeps the palette readable instead of painting a night sky. */
+.nexus-backdrop {
+  background:
+    radial-gradient(
+      120% 82% at 10% -12%,
+      color-mix(in oklab, var(--aurora-color) 15%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      100% 78% at 94% 0%,
+      color-mix(in oklab, var(--brand-2) 13%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      110% 92% at 50% 116%,
+      color-mix(in oklab, var(--aurora-color) 11%, transparent),
+      transparent 74%
+    ),
+    color-mix(in oklab, var(--background) 86%, #ffffff);
+  transition: background-color 600ms ease;
+}
+
+.dark .nexus-backdrop {
+  background:
+    radial-gradient(
+      120% 82% at 10% -12%,
+      color-mix(in oklab, var(--aurora-color) 34%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      100% 78% at 94% 0%,
+      color-mix(in oklab, var(--brand-2) 24%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      110% 92% at 50% 116%,
+      color-mix(in oklab, var(--aurora-color) 22%, transparent),
+      transparent 74%
+    ),
+    color-mix(in oklab, var(--background) 70%, #04030a);
+}
+
+.nexus-aurora-field {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -14px), 0);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.nexus-aurora,
+.dark .nexus-aurora {
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  /* The bodies are already soft radial gradients. A second 80px blur on a
+     78vw element forces the compositor to re-rasterise them every frame;
+     dropping it keeps the same look at a fraction of the GPU cost. */
+  mix-blend-mode: multiply;
+  will-change: transform, opacity;
+}
+
+.dark .nexus-aurora {
+  mix-blend-mode: screen;
+}
+
+.nexus-aurora-a,
+.dark .nexus-aurora-a {
+  width: 78vw;
+  height: 78vw;
+  left: -28vw;
+  top: -40vw;
+  background: radial-gradient(
+    circle at 42% 42%,
+    color-mix(in oklab, var(--aurora-color) 56%, transparent),
+    transparent 64%
+  );
+  opacity: 0.5;
+  animation:
+    nexus-live-a 46s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    nexus-aurora-glow 13s ease-in-out infinite;
+}
+
+.dark .nexus-aurora-a {
+  opacity: 0.8;
+}
+
+.nexus-aurora-b,
+.dark .nexus-aurora-b {
+  width: 64vw;
+  height: 64vw;
+  right: -22vw;
+  top: -16vh;
+  background: radial-gradient(
+    circle at 52% 42%,
+    color-mix(in oklab, var(--aurora-color) 44%, transparent),
+    transparent 66%
+  );
+  opacity: 0.44;
+  animation:
+    nexus-live-b 58s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    nexus-aurora-glow 17s ease-in-out infinite reverse;
+}
+
+.dark .nexus-aurora-b {
+  opacity: 0.72;
+}
+
+.nexus-aurora-c,
+.dark .nexus-aurora-c {
+  width: 70vw;
+  height: 70vw;
+  left: 14vw;
+  bottom: -42vw;
+  background: radial-gradient(
+    circle at 46% 48%,
+    color-mix(in oklab, var(--aurora-color) 42%, transparent),
+    transparent 66%
+  );
+  opacity: 0.4;
+  animation:
+    nexus-live-c 66s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    nexus-aurora-glow 21s ease-in-out infinite;
+}
+
+.dark .nexus-aurora-c {
+  opacity: 0.66;
+}
+
+/* Soft halo that follows the cursor. It is deliberately faint: it should be
+   noticed in peripheral vision, not compete with the content. The halo is
+   positioned with a compositor-only transform and has no blur filter, so it
+   can follow the pointer at 60fps without repainting the backdrop. */
+.nexus-pointer-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52vw;
+  height: 52vw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--aurora-color) 20%, transparent) 0%,
+    color-mix(in oklab, var(--aurora-color) 9%, transparent) 38%,
+    transparent 70%
+  );
+  opacity: calc(var(--pointer-glow) * 0.34);
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--px) * 26vw), calc(var(--py) * 26vh), 0);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.dark .nexus-pointer-glow {
+  opacity: calc(var(--pointer-glow) * 0.6);
+}
+
+/* Soft inner glow hugging the window perimeter. */
+.nexus-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    transparent 58%,
+    color-mix(in oklab, var(--aurora-color) 18%, transparent) 86%,
+    color-mix(in oklab, var(--aurora-color) 28%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 0 140px color-mix(in oklab, var(--aurora-color) 34%, transparent),
+    inset 0 0 48px color-mix(in oklab, var(--aurora-color) 16%, transparent);
+  animation: nexus-perimeter-breathe 12s ease-in-out infinite;
+}
+
+/* Thin iridescent line that slowly flows around the edge. */
+.nexus-backdrop::after,
+.dark .nexus-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 1.5px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--aurora-color) 72%, white) 0%,
+    color-mix(in oklab, var(--aurora-color) 46%, transparent) 22%,
+    color-mix(in oklab, var(--aurora-color) 16%, transparent) 44%,
+    color-mix(in oklab, var(--aurora-color) 68%, transparent) 66%,
+    color-mix(in oklab, var(--aurora-color) 86%, white) 86%,
+    color-mix(in oklab, var(--aurora-color) 42%, transparent) 100%
+  );
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: nexus-perimeter-flow 18s linear infinite;
+  opacity: 0.75;
+}
+
+.nexus-backdrop-grid,
+.dark .nexus-backdrop-grid {
+  display: none;
+}
+
+.nexus-backdrop-grain,
+.dark .nexus-backdrop-grain {
+  opacity: 0.03;
+}
+
+.nexus-backdrop-vignette,
+.dark .nexus-backdrop-vignette {
+  display: block;
+  background: radial-gradient(
+    125% 95% at 50% 8%,
+    transparent 58%,
+    color-mix(in oklab, var(--foreground) 5%, transparent) 100%
+  );
+}
+
+.dark .nexus-backdrop-vignette {
+  background: radial-gradient(125% 95% at 50% 8%, transparent 52%, rgb(0 0 0 / 0.5) 100%);
+}
+
+:root:not(.dark) .nexus-backdrop::before {
+  opacity: 0.55;
+}
+
+:root:not(.dark) .nexus-backdrop::after {
+  opacity: 0.45;
+}
+
+@keyframes nexus-live-a {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(9%, 6%, 0) scale(1.1) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(4%, 13%, 0) scale(1.04) rotate(-4deg);
+  }
+  75% {
+    transform: translate3d(-7%, 7%, 0) scale(1.12) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-3%, -1%, 0) scale(1.02) rotate(-6deg);
+  }
+}
+
+@keyframes nexus-live-b {
+  0% {
+    transform: translate3d(2%, -3%, 0) scale(1.04) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-8%, 7%, 0) scale(0.95) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(-3%, -6%, 0) scale(1.1) rotate(4deg);
+  }
+  75% {
+    transform: translate3d(9%, -2%, 0) scale(1.02) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(-2%, 8%, 0) scale(1.08) rotate(6deg);
+  }
+}
+
+@keyframes nexus-live-c {
+  0% {
+    transform: translate3d(-2%, 2%, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(6%, -6%, 0) scale(1.09) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(-7%, -3%, 0) scale(1.01) rotate(4deg);
+  }
+  75% {
+    transform: translate3d(3%, 7%, 0) scale(1.12) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-5%, -1%, 0) scale(0.98) rotate(-4deg);
+  }
+}
+
+@keyframes nexus-perimeter-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes nexus-perimeter-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-aurora,
+  .nexus-backdrop::before,
+  .nexus-backdrop::after {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * GLASS SHELL — sidebar, top bar, cards and controls share the same frosted
+ * material so the aurora reads through every surface. Also fixes the four
+ * navigation positions: right mirrors the rail, top/bottom become part of the
+ * layout instead of floating over the page content.
+ * ---------------------------------------------------------------------- */
+
+.nexus-shell[data-nav='right'] {
+  flex-direction: row-reverse;
+}
+
+.nexus-shell[data-nav='top'],
+.nexus-shell[data-nav='bottom'] {
+  flex-direction: column;
+}
+
+.nexus-shell[data-nav='top'] .nexus-topnav,
+.nexus-shell[data-nav='bottom'] .nexus-topnav {
+  position: relative;
+  left: auto;
+  width: min(calc(100% - 1.25rem), 920px);
+  margin: 0.55rem auto;
+  flex-shrink: 0;
+  transform: none;
+  z-index: 40;
+}
+
+.nexus-shell[data-nav='top'] .nexus-topnav.is-top,
+.nexus-shell[data-nav='bottom'] .nexus-topnav.is-bottom {
+  top: auto;
+  bottom: auto;
+}
+
+.nexus-shell[data-nav='bottom'] .nexus-topnav {
+  order: 2;
+}
+
+.nexus-shell[data-nav='bottom'] .main {
+  order: 1;
+}
+
+.nexus-shell[data-nav='top'] .main,
+.nexus-shell[data-nav='bottom'] .main {
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* In the horizontal "top" layout the page plate is portalled into this slot
+   above the navigation rail, so the page title and the OS window buttons live
+   at the very top of the window. */
+.nexus-top-title-slot {
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.nexus-shell[data-nav='top'] .base-page-content {
+  height: 100%;
+}
+
+.nexus-glass.service-card {
+  border-radius: 1.5rem;
+  border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 0.1), transparent 48%),
+    color-mix(in oklab, var(--card) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 26px 60px -40px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+}
+
+.dark .nexus-glass.service-card {
+  border-color: rgb(255 255 255 / 0.1);
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 0.08), transparent 46%),
+    color-mix(in oklab, var(--card) 42%, transparent);
+}
+
+.nexus-sidebar {
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 30%),
+    color-mix(in oklab, var(--sidebar) 46%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 28px 60px -40px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+}
+
+.dark .nexus-sidebar {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 30%),
+    color-mix(in oklab, var(--sidebar) 40%, transparent);
+}
+
+.nexus-topnav {
+  border-color: rgb(255 255 255 / 0.12);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 40%),
+    color-mix(in oklab, var(--background) 46%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 24px 50px -34px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+}
+
+.nexus-brand-tile {
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--aurora-color) 64%, transparent),
+      color-mix(in oklab, var(--aurora-color) 26%, transparent)
+    );
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 10px 24px -14px color-mix(in oklab, var(--aurora-color) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.nexus-choice {
+  border-color: rgb(255 255 255 / 0.1);
+  background: color-mix(in oklab, var(--card) 30%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.nexus-choice:hover {
+  border-color: rgb(255 255 255 / 0.18);
+  background: color-mix(in oklab, var(--card) 42%, transparent);
+}
+
+.nexus-choice.is-active {
+  border-color: color-mix(in oklab, var(--aurora-color) 52%, transparent);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 60%),
+    color-mix(in oklab, var(--aurora-color) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 10px 24px -22px color-mix(in oklab, var(--aurora-color) 60%, transparent);
+}
+
+[data-slot='button'][data-variant='outline'] {
+  border-color: rgb(255 255 255 / 0.12);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 55%),
+    color-mix(in oklab, var(--foreground) 4%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+[data-slot='button'][data-variant='secondary'] {
+  background: color-mix(in oklab, var(--secondary) 42%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+[data-slot='button'][data-variant='ghost'] {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+[data-slot='button'][data-variant='default'] {
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.18),
+    transparent 62%
+  );
+}
+
+.nexus-btn-outline,
+.nexus-pill {
+  border-color: rgb(255 255 255 / 0.12);
+  background: color-mix(in oklab, var(--card) 30%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Light-mode glass: the same frosted material, tuned for a white field so the
+   sidebar, cards and buttons stay readable instead of turning into dark slabs. */
+:root:not(.dark) .nexus-glass.service-card {
+  border-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 0.7), transparent 52%),
+    color-mix(in oklab, var(--card) 66%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 24px 56px -42px rgb(30 28 40 / 0.42);
+}
+
+:root:not(.dark) .nexus-sidebar {
+  border-color: rgb(20 20 26 / 0.08);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.82), transparent 34%),
+    color-mix(in oklab, var(--sidebar) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.96),
+    0 26px 56px -42px rgb(30 28 40 / 0.4);
+}
+
+:root:not(.dark) .nexus-topnav {
+  border-color: rgb(20 20 26 / 0.08);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.84), transparent 42%),
+    color-mix(in oklab, var(--background) 68%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.96),
+    0 22px 48px -38px rgb(30 28 40 / 0.4);
+}
+
+:root:not(.dark) .nexus-choice {
+  border-color: rgb(20 20 26 / 0.1);
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+}
+
+:root:not(.dark) .nexus-choice:hover {
+  border-color: rgb(20 20 26 / 0.16);
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+}
+
+:root:not(.dark) [data-slot='button'][data-variant='outline'] {
+  border-color: rgb(20 20 26 / 0.12);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.72), transparent 58%),
+    color-mix(in oklab, var(--foreground) 3%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+:root:not(.dark) .nexus-btn-outline,
+:root:not(.dark) .nexus-pill {
+  border-color: rgb(20 20 26 / 0.1);
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+}
+
+/* Slightly stronger frosted depth on every glass surface. */
+.nexus-glass {
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(185%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(185%);
+}
+
+.nexus-glass.service-card {
+  backdrop-filter: blur(30px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+}
+
+.nexus-sidebar {
+  backdrop-filter: blur(38px) saturate(180%);
+  -webkit-backdrop-filter: blur(38px) saturate(180%);
+}
+
+.nexus-topnav {
+  backdrop-filter: blur(38px) saturate(180%);
+  -webkit-backdrop-filter: blur(38px) saturate(180%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-sidebar,
+  .nexus-topnav,
+  .nexus-brand-tile {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* =========================================================================
+ * NETLYFLY MONOCHROME — premium dark redesign
+ *
+ * The final visual layer. It keeps the existing material system but removes
+ * every chromatic accent: active states glow in white, the ambient field is a
+ * monochrome northern-lights wash and the sidebar becomes a floating sheet of
+ * smoked glass. Light mode keeps the same geometry with ink-on-paper tones.
+ * ========================================================================= */
+
+:root {
+  --mono-white: #ffffff;
+  --mono-ink: #08080a;
+  --mono-hairline: rgb(255 255 255 / 0.09);
+  --mono-hairline-strong: rgb(255 255 255 / 0.16);
+  --mono-glow: 0 0 28px rgb(255 255 255 / 0.2);
+  --mono-glow-strong:
+    0 0 0 1px rgb(255 255 255 / 0.22),
+    0 0 34px rgb(255 255 255 / 0.34),
+    0 0 78px rgb(255 255 255 / 0.16);
+}
+
+/* A modern grotesk stack: Inter / SF Pro / Geist first, Manrope as the
+   bundled offline fallback. Tight tracking keeps headings architectural. */
+html {
+  font-family:
+    'Inter',
+    'SF Pro Display',
+    'Geist',
+    'Segoe UI Variable Display',
+    'Segoe UI',
+    'Manrope',
+    system-ui,
+    sans-serif;
+  font-feature-settings:
+    'cv02' 1,
+    'cv03' 1,
+    'cv04' 1,
+    'ss01' 1;
+}
+
+body {
+  letter-spacing: -0.006em;
+}
+
+/* ---- Ambient field: monochrome aurora ----------------------------------- */
+
+.dark .nexus-aurora-a {
+  background: radial-gradient(
+    circle at 42% 42%,
+    rgb(255 255 255 / 0.15),
+    transparent 62%
+  );
+  opacity: 0.8;
+}
+
+.dark .nexus-aurora-b {
+  background: radial-gradient(
+    circle at 52% 42%,
+    rgb(206 212 220 / 0.11),
+    transparent 66%
+  );
+  opacity: 0.7;
+}
+
+.dark .nexus-aurora-c {
+  background: radial-gradient(
+    circle at 46% 48%,
+    rgb(148 154 164 / 0.085),
+    transparent 68%
+  );
+  opacity: 0.62;
+}
+
+/* Two slow, barely visible light ribbons above the blobs. They are the
+   "northern lights" gesture — a diagonal wave, never a colour wash. */
+.dark .nexus-aurora-field::before,
+.dark .nexus-aurora-field::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.dark .nexus-aurora-field::before {
+  left: -18%;
+  top: -28%;
+  width: 140%;
+  height: 86%;
+  background:
+    linear-gradient(
+      104deg,
+      transparent 26%,
+      rgb(255 255 255 / 0.09) 42%,
+      rgb(255 255 255 / 0.03) 50%,
+      transparent 64%
+    ),
+    linear-gradient(
+      82deg,
+      transparent 38%,
+      rgb(198 204 212 / 0.055) 52%,
+      transparent 68%
+    );
+  filter: blur(46px);
+  opacity: 0.75;
+  animation: nexus-ribbon-a 28s ease-in-out infinite alternate;
+}
+
+.dark .nexus-aurora-field::after {
+  left: -10%;
+  bottom: -34%;
+  width: 130%;
+  height: 76%;
+  background:
+    linear-gradient(
+      74deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.06) 48%,
+      transparent 66%
+    ),
+    linear-gradient(
+      112deg,
+      transparent 42%,
+      rgb(170 176 186 / 0.05) 56%,
+      transparent 72%
+    );
+  filter: blur(58px);
+  opacity: 0.6;
+  animation: nexus-ribbon-b 36s ease-in-out infinite alternate;
+}
+
+@keyframes nexus-ribbon-a {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(-7deg) scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) rotate(-2deg) scale(1.07);
+    opacity: 0.82;
+  }
+}
+
+@keyframes nexus-ribbon-b {
+  0% {
+    transform: translate3d(4%, 3%, 0) rotate(5deg) scale(1.04);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-5%, -3%, 0) rotate(1deg) scale(0.98);
+    opacity: 0.68;
+  }
+}
+
+/* The perimeter light stays a hairline, never a neon rim. */
+.dark .nexus-backdrop::before {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    transparent 64%,
+    rgb(255 255 255 / 0.035) 88%,
+    rgb(255 255 255 / 0.06) 100%
+  );
+  box-shadow:
+    inset 0 0 160px rgb(255 255 255 / 0.05),
+    inset 0 0 48px rgb(255 255 255 / 0.028);
+}
+
+.dark .nexus-backdrop::after {
+  opacity: 0.32;
+}
+
+/* ---- Sidebar: smoked glass with a soft vertical gradient ---------------- */
+
+.nexus-sidebar {
+  border-radius: 1.6rem;
+  background:
+    linear-gradient(
+      168deg,
+      rgb(255 255 255 / 0.07) 0%,
+      rgb(255 255 255 / 0.025) 34%,
+      rgb(255 255 255 / 0.008) 62%,
+      transparent 100%
+    ),
+    color-mix(in oklab, var(--sidebar) 38%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.13),
+    inset 0 -1px 0 rgb(255 255 255 / 0.02),
+    0 30px 70px -46px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(42px) saturate(165%);
+  -webkit-backdrop-filter: blur(42px) saturate(165%);
+}
+
+.dark .nexus-sidebar {
+  background:
+    linear-gradient(
+      168deg,
+      rgb(255 255 255 / 0.065) 0%,
+      rgb(255 255 255 / 0.022) 34%,
+      rgb(255 255 255 / 0.006) 62%,
+      transparent 100%
+    ),
+    color-mix(in oklab, var(--sidebar) 32%, transparent);
+  border-color: rgb(255 255 255 / 0.07);
+}
+
+:root:not(.dark) .nexus-sidebar {
+  background:
+    linear-gradient(
+      168deg,
+      rgb(255 255 255 / 0.85) 0%,
+      rgb(255 255 255 / 0.5) 40%,
+      rgb(255 255 255 / 0.32) 100%
+    ),
+    color-mix(in oklab, var(--sidebar) 58%, transparent);
+}
+
+.nexus-topnav {
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 46%),
+    color-mix(in oklab, var(--background) 52%, transparent);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 24px 56px -38px rgb(0 0 0 / 0.9);
+}
+
+/* ---- Navigation --------------------------------------------------------- */
+
+.nexus-nav-item {
+  border-radius: 0.75rem;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.nexus-nav-item:not(.nexus-nav-active):hover {
+  transform: translateX(2px);
+}
+
+.dark .nexus-nav-item:not(.nexus-nav-active):hover {
+  background: rgb(255 255 255 / 0.055);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.nexus-nav-active,
+.dark .nexus-nav-active {
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.11),
+    rgb(255 255 255 / 0.045) 62%,
+    rgb(255 255 255 / 0.02)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.09);
+  color: var(--foreground);
+}
+
+.nexus-nav-active::before {
+  display: none;
+}
+
+.nexus-nav-active .nexus-nav-glyph {
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.45));
+}
+
+:root:not(.dark) .nexus-nav-active {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.025));
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+:root:not(.dark) .nexus-nav-active .nexus-nav-glyph {
+  color: var(--foreground);
+  filter: none;
+}
+
+.nexus-nav-group {
+  letter-spacing: 0.15em;
+}
+
+/* ---- Brand mark --------------------------------------------------------- */
+
+.nexus-brand-tile {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.95rem;
+  background:
+    radial-gradient(120% 120% at 28% 12%, rgb(255 255 255 / 0.24), transparent 52%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    0 0 22px rgb(255 255 255 / 0.08),
+    0 14px 28px -18px rgb(0 0 0 / 0.8);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+.nexus-brand-tile:hover {
+  transform: translateY(-1px);
+  border-color: rgb(255 255 255 / 0.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    0 0 30px rgb(255 255 255 / 0.16),
+    0 18px 32px -18px rgb(0 0 0 / 0.85);
+}
+
+:root:not(.dark) .nexus-brand-tile {
+  border-color: rgb(0 0 0 / 0.9);
+  background: linear-gradient(160deg, oklch(0.24 0 0), oklch(0.1 0 0));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 14px 26px -18px rgb(0 0 0 / 0.5);
+}
+
+/* ---- Home control deck -------------------------------------------------- */
+
+.mono-deck {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--mono-hairline);
+  border-radius: 1.85rem;
+  background:
+    radial-gradient(120% 90% at 50% -18%, rgb(255 255 255 / 0.075), transparent 56%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.042), rgb(255 255 255 / 0.012));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 -1px 0 rgb(255 255 255 / 0.02),
+    0 44px 96px -64px rgb(0 0 0 / 0.95);
+  backdrop-filter: blur(38px) saturate(150%);
+  -webkit-backdrop-filter: blur(38px) saturate(150%);
+}
+
+.mono-deck::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 44% at 50% 0%, rgb(255 255 255 / 0.07), transparent 72%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 24%);
+  opacity: 0.9;
+}
+
+:root:not(.dark) .mono-deck {
+  border-color: rgb(0 0 0 / 0.08);
+  background:
+    radial-gradient(120% 90% at 50% -18%, rgb(255 255 255 / 0.9), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 36px 80px -56px rgb(20 20 26 / 0.35);
+}
+
+.mono-service {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.mono-service::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(64% 52% at 50% 0%, rgb(255 255 255 / 0.075), transparent 72%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.mono-service:hover::before {
+  opacity: 1;
+}
+
+.mono-service.is-on {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 66%);
+}
+
+.mono-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--mono-hairline);
+  border-radius: 0.95rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
+  color: rgb(255 255 255 / 0.68);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition:
+    border-color 320ms ease,
+    background 320ms ease,
+    color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.mono-service.is-on .mono-icon {
+  border-color: rgb(255 255 255 / 0.26);
+  background:
+    radial-gradient(120% 120% at 30% 10%, rgb(255 255 255 / 0.18), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 0 22px rgb(255 255 255 / 0.12);
+}
+
+:root:not(.dark) .mono-icon {
+  border-color: rgb(0 0 0 / 0.08);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.5));
+  color: rgb(0 0 0 / 0.55);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+:root:not(.dark) .mono-service.is-on .mono-icon {
+  border-color: rgb(0 0 0 / 0.14);
+  background: linear-gradient(180deg, #ffffff, rgb(255 255 255 / 0.7));
+  color: #0a0a0b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 8px 22px -16px rgb(0 0 0 / 0.4);
+}
+
+/* The power dial is the only saturated-white element on the page. Off is a
+   quiet hairline disc; on is a porcelain button with a soft halo. */
+.mono-power {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  background:
+    radial-gradient(120% 120% at 34% 18%, rgb(255 255 255 / 0.09), transparent 58%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  color: rgb(255 255 255 / 0.78);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -10px 26px rgb(0 0 0 / 0.2),
+    0 24px 48px -30px rgb(0 0 0 / 0.9);
+  transition:
+    border-color 320ms ease,
+    background 320ms ease,
+    color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.mono-power:not(:disabled):hover {
+  border-color: rgb(255 255 255 / 0.28);
+  background:
+    radial-gradient(120% 120% at 34% 18%, rgb(255 255 255 / 0.14), transparent 58%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.025));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 24px rgb(255 255 255 / 0.1),
+    0 26px 52px -30px rgb(0 0 0 / 0.95);
+}
+
+.mono-power.is-on {
+  border-color: rgb(255 255 255 / 0.92);
+  background:
+    radial-gradient(120% 120% at 34% 18%, #ffffff, rgb(232 232 236) 58%, rgb(206 206 212));
+  color: #08080a;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -10px 24px rgb(0 0 0 / 0.12),
+    0 0 0 1px rgb(255 255 255 / 0.2),
+    0 0 34px rgb(255 255 255 / 0.32),
+    0 0 84px rgb(255 255 255 / 0.14),
+    0 24px 52px -28px rgb(0 0 0 / 0.85);
+}
+
+.mono-power.is-on:not(:disabled):hover {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -10px 24px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(255 255 255 / 0.28),
+    0 0 44px rgb(255 255 255 / 0.44),
+    0 0 100px rgb(255 255 255 / 0.2),
+    0 26px 54px -28px rgb(0 0 0 / 0.85);
+}
+
+.mono-power-halo {
+  position: absolute;
+  inset: -18%;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.24), transparent 66%);
+  filter: blur(16px);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.mono-power-halo.is-on {
+  opacity: 0.9;
+  animation: nexus-breathe 5.2s ease-in-out infinite;
+}
+
+:root:not(.dark) .mono-power {
+  border-color: rgb(0 0 0 / 0.1);
+  background:
+    radial-gradient(120% 120% at 34% 18%, #ffffff, transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.55));
+  color: rgb(0 0 0 / 0.7);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 18px 36px -28px rgb(0 0 0 / 0.3);
+}
+
+:root:not(.dark) .mono-power.is-on {
+  border-color: #0a0a0b;
+  background: linear-gradient(180deg, #1c1c1f, #08080a);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 18px 44px -24px rgb(0 0 0 / 0.55);
+}
+
+.mono-service.is-error .mono-icon {
+  border-color: color-mix(in oklab, var(--destructive) 42%, transparent);
+  color: var(--destructive);
+}
+
+/* Running dots become white points with a restrained glow. */
+.mono-dot-on {
+  background: #ffffff;
+  box-shadow: 0 0 9px rgb(255 255 255 / 0.55);
+}
+
+:root:not(.dark) .mono-dot-on {
+  background: #0a0a0b;
+  box-shadow: 0 0 8px rgb(0 0 0 / 0.25);
+}
+
+/* ---- Monochrome role badges -------------------------------------------- */
+
+.mono-role-badge {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.055);
+  color: rgb(255 255 255 / 0.82);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+:root:not(.dark) .mono-role-badge {
+  border-color: rgb(0 0 0 / 0.1);
+  background: rgb(0 0 0 / 0.035);
+  color: rgb(0 0 0 / 0.72);
+  box-shadow: none;
+}
+
+/* ---- Final accent cleanup: every legacy green becomes white ------------- */
+
+.nexus-glass.is-on,
+.dark .nexus-glass.is-on {
+  border-color: rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(255 255 255 / 0.05),
+    0 26px 64px -44px rgb(255 255 255 / 0.24),
+    var(--glass-shadow);
+}
+
+.service-card.is-on::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.65),
+    transparent
+  );
+}
+
+.nexus-strip.is-on {
+  border-color: rgb(255 255 255 / 0.2);
+  background: color-mix(in oklab, #ffffff 4%, var(--card) 48%);
+}
+
+.dark .nexus-strip.is-on {
+  background: color-mix(in oklab, #ffffff 6%, rgb(255 255 255 / 0.03));
+}
+
+.nexus-strip.is-on::before {
+  background: #ffffff;
+  box-shadow: 0 0 12px 1px rgb(255 255 255 / 0.35);
+}
+
+.nexus-strip.is-on .nexus-strip-index {
+  color: var(--foreground);
+}
+
+.nexus-channel-toggle.is-on {
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+
+.nexus-channel-toggle.is-on:hover:not(:disabled) {
+  border-color: rgb(255 255 255 / 0.58);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.nexus-power-halo.is-on {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.nexus-power-disc.is-on,
+.dark .nexus-power-disc.is-on {
+  border-color: rgb(255 255 255 / 0.9);
+  background: radial-gradient(120% 120% at 34% 18%, #ffffff, rgb(228 228 232));
+  color: #08080a;
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    inset 0 -10px 24px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(255 255 255 / 0.2),
+    0 0 36px rgb(255 255 255 / 0.3),
+    0 22px 48px -26px rgb(0 0 0 / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .nexus-aurora-field::before,
+  .dark .nexus-aurora-field::after,
+  .mono-power-halo.is-on {
+    animation: none !important;
+  }
+}
+
+/* ---- Strict monochrome: semantic colours lose their hue ------------------ */
+
+/* Error and destructive affordances stay legible through contrast and weight
+   instead of red. This keeps the interface monochrome end-to-end; the only
+   chromatic element left in the product is the admin-chosen role colour. */
+:root {
+  --destructive: oklch(0.5 0 0);
+  --destructive-foreground: oklch(0.99 0 0);
+}
+
+.dark {
+  --destructive: oklch(0.82 0 0);
+  --destructive-foreground: oklch(0.1 0 0);
+}

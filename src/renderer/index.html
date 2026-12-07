@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Netlyfly</title>
+    <!--
+      The desktop shell intentionally allows outbound HTTP(S)/WS so proxied
+      components and update checks are not blocked by the renderer. Inline
+      scripts stay disallowed: only bundled app code can execute.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https: http:; object-src 'none'; base-uri 'self';"
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="src/main.tsx"></script>
+  </body>
+</html>

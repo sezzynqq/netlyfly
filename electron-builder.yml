@@ -1,0 +1,137 @@
+appId: com.sezzynq.netlyfly
+productName: Netlyfly
+# Trim Chromium's locale pack from ~42 MB (55 files) to ~1.5 MB by shipping
+# only the languages the Netlyfly UI actually uses. The renderer ships with
+# Russian and English; en-US stays as a fallback for system-level Chromium
+# prompts (form validation, default context-menu strings).
+electronLanguages:
+  - en-US
+  - ru
+  - uk
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!aur/*'
+  - '!images/*'
+  - '!scripts/*'
+  - '!supabase/*'
+  - '!extra/*'
+  - '!tailwind.config.js'
+  - '!postcss.config.js'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!pnpm.cmd'
+  - '!{.tmp-*,*.tsbuildinfo}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  # Never fold previously built installers into the next package. The ready-to-
+  # ship Netlyfly-* copies live in the project root for convenience; without
+  # these exclusions each rebuild embeds the previous ~300 MB of binaries.
+  - '!Netlyfly-*.exe'
+  - '!Netlyfly-*.7z'
+  - '!SHA256SUMS.txt'
+  - '!*.blockmap'
+  # Every build directory (dist, dist2, dist3, ...) must stay out of the
+  # package: without this, each rebuild folds all previous ~150 MB builds into
+  # the installer and it balloons past 2 GB.
+  - '!dist*/**'
+extraResources:
+  # Netlyfly runtime assets only — everything we actually need at runtime
+  # lives under ./resources (zapret strategies, tray icons, TgWsProxy,
+  # winws.exe, WinDivert, ...). No general-purpose proxy core (mihomo) is
+  # bundled. Cloudflare WARP is the exception: resources/warp contains the
+  # renamed amnezia-box core (netlyfly-warp.exe, a sing-box fork with AmneziaWG)
+  # plus wintun.dll, because WARP is a first-class connection in Netlyfly.
+  - from: './resources/'
+    to: ''
+    filter:
+      - '**/*'
+      - '!**/.git/**'
+      - '!**/.github/**'
+      - '!**/.service/**'
+      - '!**/.gitignore'
+      - '!**/.gitattributes'
+      - '!**/README.md'
+      - '!**/LICENSE.txt'
+      # Drop ~600 KB of zapret cruft that the app never touches at runtime:
+      # *.backup files (e.g. ipset-all.txt.backup, 538 KB) are leftovers from
+      # upstream maintainer commits, and zapret/utils/ holds an interactive
+      # PowerShell test-suite + targets list used only when running the
+      # standalone `service.bat` menu manually. Netlyfly spawns winws.exe
+      # directly, so none of this ships value to end users.
+      - '!**/*.backup'
+      - '!**/zapret/utils/**'
+      # Zapret and TgWsProxy are downloaded on first run from their official
+      # release feeds. Shipping the old bundled copies made the app silently
+      # launch stale binaries, so they are intentionally excluded here even if
+      # a developer still has a local copy under resources/.
+      - '!zapret/**'
+      - '!tgws/**'
+protocols:
+  name: 'Netlyfly URI Scheme'
+  schemes:
+    # Netlyfly registers two custom protocols at runtime via
+    # `app.setAsDefaultProtocolClient` (see src/main/utils/init.ts).
+    # Keep this list in sync with that file.
+    - 'netlyfly'
+    - 'tg-ws'
+win:
+  target:
+    - nsis
+    - 7z
+  artifactName: ${productName}_${arch}-portable.${ext}
+  # Embed an UAC manifest in Netlyfly.exe so Windows always prompts for
+  # admin elevation when launched. Required because zapret's winws.exe
+  # opens WinDivert which needs SYSTEM-level packet capture rights;
+  # without elevation on the parent we'd UAC-prompt on every Zapret toggle.
+  requestedExecutionLevel: requireAdministrator
+nsis:
+  artifactName: ${productName}_${arch}.${ext}
+  uninstallDisplayName: ${productName}
+  allowToChangeInstallationDirectory: true
+  oneClick: false
+  perMachine: true
+  createDesktopShortcut: true
+  include: build/nsis/installer.nsh
+mac:
+  target:
+    - pkg
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  notarize: false
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  artifactName: ${productName}_${arch}.${ext}
+pkg:
+  allowAnywhere: false
+  allowCurrentUserHome: false
+  # background:
+  #   alignment: bottomleft
+  #   file: build/background.png
+linux:
+  desktop:
+    entry:
+      Name: Netlyfly
+      MimeType: 'x-scheme-handler/netlyfly;x-scheme-handler/tg-ws'
+  target:
+    - deb
+    - rpm
+    - pacman
+  maintainer: sezzynq
+  category: Utility
+  artifactName: ${productName}_${arch}.${ext}
+deb:
+  afterInstall: 'build/linux/postinst'
+rpm:
+  afterInstall: 'build/linux/postinst'
+pacman:
+  afterInstall: 'build/linux/postinst'
+  artifactName: ${productName}_${arch}.pkg.tar.xz
+npmRebuild: true
+publish: []
