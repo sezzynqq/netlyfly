@@ -146,7 +146,7 @@ Production-профиль: **`%APPDATA%\netlyfly`**. Dev-профиль: **`%APP
 
 TgWsProxy и Zapret больше не поставляются внутри установщика. При первом включении Netlyfly скачивает свежие версии из официальных репозиториев, чтобы у вас всегда были актуальные бинарники и стратегии.
 
-Готовые файлы `Netlyfly-1.0-setup.exe`, `Netlyfly-1.0-portable.7z` и контрольные суммы `SHA256SUMS.txt` лежат в корне проекта. Проверка хеша:
+Готовые файлы `Netlyfly-1.0-setup.exe`, `Netlyfly-1.0-portable.7z` и контрольные суммы `SHA256SUMS.txt` лежат в [разделе Releases](https://github.com/sezzynq-tweaking/netlyfly/releases/latest). Проверка хеша:
 
 ```powershell
 Get-FileHash .\Netlyfly-1.0-setup.exe -Algorithm SHA256
